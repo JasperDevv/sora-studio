@@ -1,0 +1,1616 @@
+{
+  "projects": [
+    {
+      "id": "proj_cw11zjxy",
+      "name": "test02",
+      "folder": "/",
+      "tags": [],
+      "archived": false,
+      "createdAt": "2026-02-25T12:22:32.683Z",
+      "updatedAt": "2026-02-25T12:23:47.346Z",
+      "autosavedAt": "2026-02-25T12:23:47.346Z",
+      "promptConfig": {
+        "mainPrompt": "A cinematic scene of a product reveal with dramatic lighting and smooth motion.",
+        "negativePrompt": "blurry, deformed, noisy artifacts",
+        "stylePreset": "Cinematic Realism",
+        "shotType": "product shot",
+        "cameraMotion": "slow push-in",
+        "lighting": "golden hour",
+        "favoritePromptIds": [],
+        "promptHistory": []
+      },
+      "videoSettings": {
+        "model": "sora-2",
+        "seconds": 8,
+        "sizePreset": "720p",
+        "width": 1280,
+        "height": 720,
+        "aspectRatio": "16:9",
+        "customAspectW": 16,
+        "customAspectH": 9,
+        "fps": 24
+      },
+      "batchSettings": {
+        "variants": 1,
+        "randomSeed": true,
+        "lockedSeed": false,
+        "seed": 8939386
+      },
+      "longVideo": {
+        "targetTotalSeconds": 60,
+        "chunkSeconds": 12,
+        "autoContinue": true,
+        "promptMode": "same",
+        "progressivePrompts": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "referenceImages": [],
+      "segments": [],
+      "timeline": [],
+      "versions": [
+        {
+          "id": "ver_ngyu3q0x",
+          "projectId": "proj_cw11zjxy",
+          "createdAt": "2026-02-25T12:22:32.683Z",
+          "label": "Initial version",
+          "snapshot": {
+            "promptConfig": {
+              "mainPrompt": "A cinematic scene of a product reveal with dramatic lighting and smooth motion.",
+              "negativePrompt": "blurry, deformed, noisy artifacts",
+              "stylePreset": "Cinematic Realism",
+              "shotType": "cinematic",
+              "cameraMotion": "slow push-in",
+              "lighting": "golden hour",
+              "favoritePromptIds": [],
+              "promptHistory": []
+            },
+            "videoSettings": {
+              "model": "sora-2",
+              "seconds": 8,
+              "sizePreset": "720p",
+              "width": 1280,
+              "height": 720,
+              "aspectRatio": "16:9",
+              "customAspectW": 16,
+              "customAspectH": 9,
+              "fps": 24
+            },
+            "batchSettings": {
+              "variants": 1,
+              "randomSeed": true,
+              "lockedSeed": false,
+              "seed": 8939386
+            },
+            "longVideo": {
+              "targetTotalSeconds": 60,
+              "chunkSeconds": 12,
+              "autoContinue": true,
+              "promptMode": "same",
+              "progressivePrompts": [
+                "",
+                "",
+                ""
+              ]
+            }
+          }
+        }
+      ],
+      "clientExport": {
+        "watermarkEnabled": false,
+        "watermarkText": "",
+        "brandingOverlayEnabled": false,
+        "brandingOverlayText": "",
+        "subtitlesEnabled": false,
+        "backgroundMusicEnabled": false
+      }
+    },
+    {
+      "id": "proj_n2vx4lq7",
+      "name": "LongVideo AutoStitch 2026-02-25T12:09:26.722Z",
+      "folder": "/",
+      "tags": [
+        "e2e",
+        "long",
+        "autostitch"
+      ],
+      "archived": false,
+      "createdAt": "2026-02-25T12:09:26.831Z",
+      "updatedAt": "2026-02-25T12:11:59.936Z",
+      "autosavedAt": "2026-02-25T12:11:59.936Z",
+      "promptConfig": {
+        "mainPrompt": "Drone shot above mountain lake at sunrise, cinematic, smooth motion",
+        "negativePrompt": "noise, artifacts, text",
+        "stylePreset": "Cinematic Realism",
+        "shotType": "cinematic",
+        "cameraMotion": "slow push-in",
+        "lighting": "golden hour",
+        "favoritePromptIds": [],
+        "promptHistory": [
+          "Drone shot above mountain lake at sunrise, cinematic, smooth motion\n\nScene continuity note: segment 1 of 1. Preserve visual continuity and camera language."
+        ]
+      },
+      "videoSettings": {
+        "model": "sora-2",
+        "seconds": 12,
+        "sizePreset": "720p",
+        "width": 1280,
+        "height": 720,
+        "aspectRatio": "16:9",
+        "customAspectW": 16,
+        "customAspectH": 9,
+        "fps": 24
+      },
+      "batchSettings": {
+        "variants": 1,
+        "randomSeed": true,
+        "lockedSeed": false,
+        "seed": 8939386
+      },
+      "longVideo": {
+        "targetTotalSeconds": 12,
+        "chunkSeconds": 12,
+        "autoContinue": true,
+        "promptMode": "same",
+        "progressivePrompts": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "referenceImages": [],
+      "segments": [
+        {
+          "id": "seg_x5sfadwl",
+          "projectId": "proj_n2vx4lq7",
+          "orderIndex": 0,
+          "promptOverride": "",
+          "status": "completed",
+          "startOffsetSeconds": 0,
+          "endOffsetSeconds": 12,
+          "name": "Segment 1",
+          "sourceJobId": "job_7tzoj5p3",
+          "videoId": "vid_24m98bw8"
+        }
+      ],
+      "timeline": [
+        {
+          "id": "clip_f7yokt3c",
+          "projectId": "proj_n2vx4lq7",
+          "segmentId": "seg_x5sfadwl",
+          "orderIndex": 0,
+          "label": "Segment 1",
+          "trimStart": 0,
+          "trimEnd": 0,
+          "videoId": "vid_24m98bw8"
+        }
+      ],
+      "versions": [
+        {
+          "id": "ver_4ht3kje2",
+          "projectId": "proj_n2vx4lq7",
+          "createdAt": "2026-02-25T12:09:26.831Z",
+          "label": "Initial version",
+          "snapshot": {
+            "promptConfig": {
+              "mainPrompt": "A cinematic scene of a product reveal with dramatic lighting and smooth motion.",
+              "negativePrompt": "blurry, deformed, noisy artifacts",
+              "stylePreset": "Cinematic Realism",
+              "shotType": "cinematic",
+              "cameraMotion": "slow push-in",
+              "lighting": "golden hour",
+              "favoritePromptIds": [],
+              "promptHistory": []
+            },
+            "videoSettings": {
+              "model": "sora-2",
+              "seconds": 8,
+              "sizePreset": "720p",
+              "width": 1280,
+              "height": 720,
+              "aspectRatio": "16:9",
+              "customAspectW": 16,
+              "customAspectH": 9,
+              "fps": 24
+            },
+            "batchSettings": {
+              "variants": 1,
+              "randomSeed": true,
+              "lockedSeed": false,
+              "seed": 8939386
+            },
+            "longVideo": {
+              "targetTotalSeconds": 60,
+              "chunkSeconds": 12,
+              "autoContinue": true,
+              "promptMode": "same",
+              "progressivePrompts": [
+                "",
+                "",
+                ""
+              ]
+            }
+          }
+        }
+      ],
+      "clientExport": {
+        "watermarkEnabled": false,
+        "watermarkText": "",
+        "brandingOverlayEnabled": false,
+        "brandingOverlayText": "",
+        "subtitlesEnabled": false,
+        "backgroundMusicEnabled": false
+      }
+    },
+    {
+      "id": "proj_3qatntaa",
+      "name": "LongVideo Isolated 2026-02-25T12:02:10.444Z",
+      "folder": "/",
+      "tags": [
+        "e2e",
+        "long"
+      ],
+      "archived": false,
+      "createdAt": "2026-02-25T12:02:10.571Z",
+      "updatedAt": "2026-02-25T12:12:45.351Z",
+      "autosavedAt": "2026-02-25T12:12:45.351Z",
+      "promptConfig": {
+        "mainPrompt": "Aerial sunrise shot over coastline with smooth cinematic movement",
+        "negativePrompt": "glitch, text, artifacts",
+        "stylePreset": "Cinematic Realism",
+        "shotType": "cinematic",
+        "cameraMotion": "slow push-in",
+        "lighting": "golden hour",
+        "favoritePromptIds": [],
+        "promptHistory": [
+          "Aerial sunrise shot over coastline with smooth cinematic movement\n\nScene continuity note: segment 1 of 1. Preserve visual continuity and camera language."
+        ]
+      },
+      "videoSettings": {
+        "model": "sora-2",
+        "seconds": 12,
+        "sizePreset": "720p",
+        "width": 1280,
+        "height": 720,
+        "aspectRatio": "16:9",
+        "customAspectW": 16,
+        "customAspectH": 9,
+        "fps": 24
+      },
+      "batchSettings": {
+        "variants": 1,
+        "randomSeed": true,
+        "lockedSeed": false,
+        "seed": 8939386
+      },
+      "longVideo": {
+        "targetTotalSeconds": 12,
+        "chunkSeconds": 12,
+        "autoContinue": true,
+        "promptMode": "same",
+        "progressivePrompts": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "referenceImages": [],
+      "segments": [
+        {
+          "id": "seg_iwyb2bi1",
+          "projectId": "proj_3qatntaa",
+          "orderIndex": 0,
+          "promptOverride": "Aerial sunrise shot over coastline with smooth cinematic movement\n\nScene continuity note: segment 1 of 1. Preserve visual continuity and camera language.",
+          "status": "completed",
+          "startOffsetSeconds": 0,
+          "endOffsetSeconds": 12,
+          "name": "Clip 1",
+          "videoId": "vid_r9xqwxyh"
+        },
+        {
+          "id": "seg_tynwfq79",
+          "projectId": "proj_3qatntaa",
+          "orderIndex": 1,
+          "promptOverride": "Stitched timeline export for LongVideo Isolated 2026-02-25T12:02:10.444Z",
+          "status": "completed",
+          "startOffsetSeconds": 12,
+          "endOffsetSeconds": 24,
+          "name": "Clip 2",
+          "videoId": "vid_36q4hez0"
+        }
+      ],
+      "timeline": [
+        {
+          "id": "clip_6ljr3gt3",
+          "projectId": "proj_3qatntaa",
+          "segmentId": "seg_iwyb2bi1",
+          "orderIndex": 0,
+          "videoId": "vid_r9xqwxyh",
+          "label": "Clip 1",
+          "trimStart": 0,
+          "trimEnd": 0
+        },
+        {
+          "id": "clip_wnqbri90",
+          "projectId": "proj_3qatntaa",
+          "segmentId": "seg_tynwfq79",
+          "orderIndex": 1,
+          "videoId": "vid_36q4hez0",
+          "label": "Clip 2",
+          "trimStart": 0,
+          "trimEnd": 0
+        }
+      ],
+      "versions": [
+        {
+          "id": "ver_nysamc9f",
+          "projectId": "proj_3qatntaa",
+          "createdAt": "2026-02-25T12:02:10.571Z",
+          "label": "Initial version",
+          "snapshot": {
+            "promptConfig": {
+              "mainPrompt": "A cinematic scene of a product reveal with dramatic lighting and smooth motion.",
+              "negativePrompt": "blurry, deformed, noisy artifacts",
+              "stylePreset": "Cinematic Realism",
+              "shotType": "cinematic",
+              "cameraMotion": "slow push-in",
+              "lighting": "golden hour",
+              "favoritePromptIds": [],
+              "promptHistory": []
+            },
+            "videoSettings": {
+              "model": "sora-2",
+              "seconds": 8,
+              "sizePreset": "720p",
+              "width": 1280,
+              "height": 720,
+              "aspectRatio": "16:9",
+              "customAspectW": 16,
+              "customAspectH": 9,
+              "fps": 24
+            },
+            "batchSettings": {
+              "variants": 1,
+              "randomSeed": true,
+              "lockedSeed": false,
+              "seed": 8939386
+            },
+            "longVideo": {
+              "targetTotalSeconds": 60,
+              "chunkSeconds": 12,
+              "autoContinue": true,
+              "promptMode": "same",
+              "progressivePrompts": [
+                "",
+                "",
+                ""
+              ]
+            }
+          }
+        }
+      ],
+      "clientExport": {
+        "watermarkEnabled": false,
+        "watermarkText": "",
+        "brandingOverlayEnabled": false,
+        "brandingOverlayText": "",
+        "subtitlesEnabled": false,
+        "backgroundMusicEnabled": false
+      }
+    },
+    {
+      "id": "proj_be6e01q0",
+      "name": "E2E 2026-02-25T11:37:47.374Z",
+      "folder": "/",
+      "tags": [
+        "e2e",
+        "test"
+      ],
+      "archived": false,
+      "createdAt": "2026-02-25T11:37:47.531Z",
+      "updatedAt": "2026-02-25T12:01:26.990Z",
+      "autosavedAt": "2026-02-25T12:01:26.990Z",
+      "promptConfig": {
+        "mainPrompt": "Wide cinematic shot of ocean waves at golden hour, camera slowly pushing forward, peaceful mood",
+        "negativePrompt": "glitch, blurry, artifacts",
+        "stylePreset": "Cinematic Realism",
+        "shotType": "cinematic",
+        "cameraMotion": "slow push-in",
+        "lighting": "golden hour",
+        "favoritePromptIds": [],
+        "promptHistory": [
+          "Wide cinematic shot of ocean waves at golden hour, camera slowly pushing forward, peaceful mood\n\nScene continuity note: segment 1 of 1. Preserve visual continuity and camera language.",
+          "Shift to teal and cool moonlight, keep camera movement\n\nMake only this focused change: lighting.",
+          "Wide cinematic shot of ocean waves at golden hour, camera slowly pushing forward, peaceful mood"
+        ]
+      },
+      "videoSettings": {
+        "model": "sora-2",
+        "seconds": 4,
+        "sizePreset": "720p",
+        "width": 1280,
+        "height": 720,
+        "aspectRatio": "16:9",
+        "customAspectW": 16,
+        "customAspectH": 9,
+        "fps": 24
+      },
+      "batchSettings": {
+        "variants": 1,
+        "randomSeed": true,
+        "lockedSeed": false,
+        "seed": 8939386
+      },
+      "longVideo": {
+        "targetTotalSeconds": 12,
+        "chunkSeconds": 12,
+        "autoContinue": true,
+        "promptMode": "same",
+        "progressivePrompts": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "referenceImages": [],
+      "segments": [
+        {
+          "id": "seg_t096h5zq",
+          "projectId": "proj_be6e01q0",
+          "orderIndex": 0,
+          "promptOverride": "",
+          "status": "completed",
+          "startOffsetSeconds": 0,
+          "endOffsetSeconds": 12,
+          "name": "Segment 1",
+          "sourceJobId": "job_yoybdq04",
+          "videoId": "vid_5bd9h30z"
+        }
+      ],
+      "timeline": [
+        {
+          "id": "clip_yvsn199e",
+          "projectId": "proj_be6e01q0",
+          "segmentId": "seg_t096h5zq",
+          "orderIndex": 0,
+          "label": "Segment 1",
+          "trimStart": 0,
+          "trimEnd": 0,
+          "videoId": "vid_5bd9h30z"
+        }
+      ],
+      "versions": [
+        {
+          "id": "ver_j44y77is",
+          "projectId": "proj_be6e01q0",
+          "createdAt": "2026-02-25T11:37:47.532Z",
+          "label": "Initial version",
+          "snapshot": {
+            "promptConfig": {
+              "mainPrompt": "A cinematic scene of a product reveal with dramatic lighting and smooth motion.",
+              "negativePrompt": "blurry, deformed, noisy artifacts",
+              "stylePreset": "Cinematic Realism",
+              "shotType": "cinematic",
+              "cameraMotion": "slow push-in",
+              "lighting": "golden hour",
+              "favoritePromptIds": [],
+              "promptHistory": []
+            },
+            "videoSettings": {
+              "model": "sora-2",
+              "seconds": 8,
+              "sizePreset": "720p",
+              "width": 1280,
+              "height": 720,
+              "aspectRatio": "16:9",
+              "customAspectW": 16,
+              "customAspectH": 9,
+              "fps": 24
+            },
+            "batchSettings": {
+              "variants": 1,
+              "randomSeed": true,
+              "lockedSeed": false,
+              "seed": 8939386
+            },
+            "longVideo": {
+              "targetTotalSeconds": 60,
+              "chunkSeconds": 12,
+              "autoContinue": true,
+              "promptMode": "same",
+              "progressivePrompts": [
+                "",
+                "",
+                ""
+              ]
+            }
+          }
+        }
+      ],
+      "clientExport": {
+        "watermarkEnabled": false,
+        "watermarkText": "",
+        "brandingOverlayEnabled": false,
+        "brandingOverlayText": "",
+        "subtitlesEnabled": false,
+        "backgroundMusicEnabled": false
+      }
+    },
+    {
+      "id": "proj_x4vfojjo",
+      "name": "test01",
+      "folder": "/",
+      "tags": [],
+      "archived": false,
+      "createdAt": "2026-02-25T11:25:32.268Z",
+      "updatedAt": "2026-02-25T11:26:37.883Z",
+      "autosavedAt": "2026-02-25T11:26:37.883Z",
+      "promptConfig": {
+        "mainPrompt": "Selfie-style testimonial for [brand], authentic home setting, subtle camera movement, natural speech-like pacing.",
+        "negativePrompt": "blurry, deformed, noisy artifacts",
+        "stylePreset": "Cinematic Realism",
+        "shotType": "cinematic",
+        "cameraMotion": "slow push-in",
+        "lighting": "golden hour",
+        "favoritePromptIds": [],
+        "promptHistory": []
+      },
+      "videoSettings": {
+        "model": "sora-2",
+        "seconds": 8,
+        "sizePreset": "720p",
+        "width": 720,
+        "height": 1280,
+        "aspectRatio": "9:16",
+        "customAspectW": 16,
+        "customAspectH": 9,
+        "fps": 24
+      },
+      "batchSettings": {
+        "variants": 1,
+        "randomSeed": true,
+        "lockedSeed": false,
+        "seed": 8939386
+      },
+      "longVideo": {
+        "targetTotalSeconds": 60,
+        "chunkSeconds": 12,
+        "autoContinue": true,
+        "promptMode": "same",
+        "progressivePrompts": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "referenceImages": [],
+      "segments": [],
+      "timeline": [],
+      "versions": [
+        {
+          "id": "ver_z0gc6bcd",
+          "projectId": "proj_x4vfojjo",
+          "createdAt": "2026-02-25T11:25:32.268Z",
+          "label": "Initial version",
+          "snapshot": {
+            "promptConfig": {
+              "mainPrompt": "A cinematic scene of a product reveal with dramatic lighting and smooth motion.",
+              "negativePrompt": "blurry, deformed, noisy artifacts",
+              "stylePreset": "Cinematic Realism",
+              "shotType": "cinematic",
+              "cameraMotion": "slow push-in",
+              "lighting": "golden hour",
+              "favoritePromptIds": [],
+              "promptHistory": []
+            },
+            "videoSettings": {
+              "model": "sora-2",
+              "seconds": 8,
+              "sizePreset": "720p",
+              "width": 1280,
+              "height": 720,
+              "aspectRatio": "16:9",
+              "customAspectW": 16,
+              "customAspectH": 9,
+              "fps": 24
+            },
+            "batchSettings": {
+              "variants": 1,
+              "randomSeed": true,
+              "lockedSeed": false,
+              "seed": 8939386
+            },
+            "longVideo": {
+              "targetTotalSeconds": 60,
+              "chunkSeconds": 12,
+              "autoContinue": true,
+              "promptMode": "same",
+              "progressivePrompts": [
+                "",
+                "",
+                ""
+              ]
+            }
+          }
+        }
+      ],
+      "clientExport": {
+        "watermarkEnabled": false,
+        "watermarkText": "",
+        "brandingOverlayEnabled": false,
+        "brandingOverlayText": "",
+        "subtitlesEnabled": false,
+        "backgroundMusicEnabled": false
+      }
+    },
+    {
+      "id": "proj_zmtzo4nr",
+      "name": "Starter Campaign",
+      "folder": "/",
+      "tags": [],
+      "archived": false,
+      "createdAt": "2026-02-25T11:24:27.383Z",
+      "updatedAt": "2026-02-25T11:25:13.149Z",
+      "autosavedAt": "2026-02-25T11:25:13.149Z",
+      "promptConfig": {
+        "mainPrompt": "A cinematic scene of a product reveal with dramatic lighting and smooth motion.",
+        "negativePrompt": "blurry, deformed, noisy artifacts",
+        "stylePreset": "Cinematic Realism",
+        "shotType": "cinematic",
+        "cameraMotion": "slow push-in",
+        "lighting": "golden hour",
+        "favoritePromptIds": [],
+        "promptHistory": []
+      },
+      "videoSettings": {
+        "model": "sora-2",
+        "seconds": 11,
+        "sizePreset": "720p",
+        "width": 1280,
+        "height": 720,
+        "aspectRatio": "16:9",
+        "customAspectW": 16,
+        "customAspectH": 9,
+        "fps": 24
+      },
+      "batchSettings": {
+        "variants": 1,
+        "randomSeed": true,
+        "lockedSeed": false,
+        "seed": 8939386
+      },
+      "longVideo": {
+        "targetTotalSeconds": 60,
+        "chunkSeconds": 12,
+        "autoContinue": true,
+        "promptMode": "same",
+        "progressivePrompts": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "referenceImages": [],
+      "segments": [],
+      "timeline": [],
+      "versions": [],
+      "clientExport": {
+        "watermarkEnabled": false,
+        "watermarkText": "",
+        "brandingOverlayEnabled": false,
+        "brandingOverlayText": "",
+        "subtitlesEnabled": false,
+        "backgroundMusicEnabled": false
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "id": "job_dqi26p8t",
+      "projectId": "proj_cw11zjxy",
+      "type": "generate",
+      "status": "failed",
+      "createdAt": "2026-02-25T12:23:47.367Z",
+      "updatedAt": "2026-02-25T12:29:14.992Z",
+      "progress": 90,
+      "etaSeconds": 0,
+      "queuePosition": 0,
+      "attempts": 0,
+      "maxAttempts": 3,
+      "request": {
+        "projectId": "proj_cw11zjxy",
+        "type": "generate",
+        "prompt": "A cinematic scene of a product reveal with dramatic lighting and smooth motion.",
+        "negativePrompt": "blurry, deformed, noisy artifacts",
+        "model": "sora-2",
+        "seconds": 8,
+        "size": "1280x720",
+        "width": 1280,
+        "height": 720,
+        "fps": 24
+      },
+      "startedAt": "2026-02-25T12:23:47.369Z",
+      "errorMessage": "fetch failed",
+      "completedAt": "2026-02-25T12:29:14.992Z"
+    },
+    {
+      "id": "job_010ol686",
+      "projectId": "proj_3qatntaa",
+      "type": "stitch",
+      "status": "completed",
+      "createdAt": "2026-02-25T12:12:43.945Z",
+      "updatedAt": "2026-02-25T12:12:44.468Z",
+      "progress": 100,
+      "etaSeconds": 0,
+      "queuePosition": 0,
+      "attempts": 0,
+      "maxAttempts": 3,
+      "request": {
+        "projectId": "proj_3qatntaa",
+        "type": "stitch",
+        "prompt": "Stitch timeline for LongVideo Isolated 2026-02-25T12:02:10.444Z",
+        "model": "sora-2",
+        "seconds": 12,
+        "size": "1280x720",
+        "width": 1280,
+        "height": 720,
+        "fps": 24
+      },
+      "startedAt": "2026-02-25T12:12:43.951Z",
+      "completedAt": "2026-02-25T12:12:44.468Z",
+      "result": {
+        "videoId": "vid_u3trz073",
+        "outputUrl": "/generated/vid_u3trz073.mp4",
+        "thumbnailUrl": "/generated/vid_u3trz073-thumb.jpg",
+        "spritesheetUrl": "/generated/vid_u3trz073-spritesheet.jpg",
+        "lastFrameUrl": "/generated/vid_u3trz073-lastframe.jpg",
+        "stitchedVideoId": "vid_u3trz073"
+      }
+    },
+    {
+      "id": "job_33t93lww",
+      "projectId": "proj_n2vx4lq7",
+      "type": "stitch",
+      "status": "completed",
+      "createdAt": "2026-02-25T12:09:27.103Z",
+      "updatedAt": "2026-02-25T12:11:59.588Z",
+      "progress": 100,
+      "etaSeconds": 0,
+      "queuePosition": 0,
+      "attempts": 0,
+      "maxAttempts": 3,
+      "request": {
+        "projectId": "proj_n2vx4lq7",
+        "type": "stitch",
+        "prompt": "Stitch timeline for LongVideo AutoStitch 2026-02-25T12:09:26.722Z",
+        "model": "sora-2",
+        "seconds": 12,
+        "size": "1280x720",
+        "width": 1280,
+        "height": 720,
+        "fps": 24
+      },
+      "startedAt": "2026-02-25T12:09:27.131Z",
+      "completedAt": "2026-02-25T12:11:59.588Z",
+      "result": {
+        "videoId": "vid_5h8n7s3b",
+        "outputUrl": "/generated/vid_5h8n7s3b.mp4",
+        "thumbnailUrl": "/generated/vid_5h8n7s3b-thumb.jpg",
+        "spritesheetUrl": "/generated/vid_5h8n7s3b-spritesheet.jpg",
+        "lastFrameUrl": "/generated/vid_5h8n7s3b-lastframe.jpg",
+        "stitchedVideoId": "vid_5h8n7s3b"
+      }
+    },
+    {
+      "id": "job_7tzoj5p3",
+      "projectId": "proj_n2vx4lq7",
+      "type": "segment",
+      "status": "completed",
+      "createdAt": "2026-02-25T12:09:27.093Z",
+      "updatedAt": "2026-02-25T12:11:55.914Z",
+      "progress": 100,
+      "etaSeconds": 0,
+      "queuePosition": 0,
+      "attempts": 0,
+      "maxAttempts": 3,
+      "request": {
+        "projectId": "proj_n2vx4lq7",
+        "type": "segment",
+        "prompt": "Drone shot above mountain lake at sunrise, cinematic, smooth motion\n\nScene continuity note: segment 1 of 1. Preserve visual continuity and camera language.",
+        "negativePrompt": "noise, artifacts, text",
+        "model": "sora-2",
+        "seconds": 12,
+        "size": "1280x720",
+        "width": 1280,
+        "height": 720,
+        "fps": 24,
+        "referenceImageIds": [],
+        "segmentId": "seg_x5sfadwl"
+      },
+      "startedAt": "2026-02-25T12:09:27.099Z",
+      "completedAt": "2026-02-25T12:11:55.914Z",
+      "renderTimeMs": 148814,
+      "result": {
+        "videoId": "vid_24m98bw8",
+        "openaiVideoId": "video_699ee678591081908305dde516825e5c0cb974d32186d410",
+        "outputUrl": "/generated/vid_24m98bw8.mp4",
+        "thumbnailUrl": "/generated/vid_24m98bw8-thumb.jpg",
+        "spritesheetUrl": "/generated/vid_24m98bw8-spritesheet.jpg",
+        "lastFrameUrl": "/generated/vid_24m98bw8-lastframe.jpg"
+      }
+    },
+    {
+      "id": "job_1wt57j8y",
+      "projectId": "proj_3qatntaa",
+      "type": "stitch",
+      "status": "completed",
+      "createdAt": "2026-02-25T12:09:04.107Z",
+      "updatedAt": "2026-02-25T12:09:04.653Z",
+      "progress": 100,
+      "etaSeconds": 0,
+      "queuePosition": 0,
+      "attempts": 0,
+      "maxAttempts": 3,
+      "request": {
+        "projectId": "proj_3qatntaa",
+        "type": "stitch",
+        "prompt": "Stitch timeline for LongVideo Isolated 2026-02-25T12:02:10.444Z",
+        "model": "sora-2",
+        "seconds": 12,
+        "size": "1280x720",
+        "width": 1280,
+        "height": 720,
+        "fps": 24
+      },
+      "startedAt": "2026-02-25T12:09:04.112Z",
+      "completedAt": "2026-02-25T12:09:04.653Z",
+      "result": {
+        "videoId": "vid_36q4hez0",
+        "outputUrl": "/generated/vid_36q4hez0.mp4",
+        "thumbnailUrl": "/generated/vid_36q4hez0-thumb.jpg",
+        "spritesheetUrl": "/generated/vid_36q4hez0-spritesheet.jpg",
+        "lastFrameUrl": "/generated/vid_36q4hez0-lastframe.jpg",
+        "stitchedVideoId": "vid_36q4hez0"
+      }
+    },
+    {
+      "id": "job_53v2a6n4",
+      "projectId": "proj_3qatntaa",
+      "type": "stitch",
+      "status": "failed",
+      "createdAt": "2026-02-25T12:02:10.643Z",
+      "updatedAt": "2026-02-25T12:02:15.958Z",
+      "progress": 1,
+      "etaSeconds": 0,
+      "queuePosition": 0,
+      "attempts": 0,
+      "maxAttempts": 3,
+      "request": {
+        "projectId": "proj_3qatntaa",
+        "type": "stitch",
+        "prompt": "Stitch timeline for LongVideo Isolated 2026-02-25T12:02:10.444Z",
+        "model": "sora-2",
+        "seconds": 12,
+        "size": "1280x720",
+        "width": 1280,
+        "height": 720,
+        "fps": 24
+      },
+      "startedAt": "2026-02-25T12:02:15.956Z",
+      "errorMessage": "No timeline clips to stitch",
+      "completedAt": "2026-02-25T12:02:15.958Z"
+    },
+    {
+      "id": "job_80ufs6wl",
+      "projectId": "proj_3qatntaa",
+      "type": "segment",
+      "status": "completed",
+      "createdAt": "2026-02-25T12:02:10.630Z",
+      "updatedAt": "2026-02-25T12:04:40.453Z",
+      "progress": 100,
+      "etaSeconds": 0,
+      "queuePosition": 0,
+      "attempts": 0,
+      "maxAttempts": 3,
+      "request": {
+        "projectId": "proj_3qatntaa",
+        "type": "segment",
+        "prompt": "Aerial sunrise shot over coastline with smooth cinematic movement\n\nScene continuity note: segment 1 of 1. Preserve visual continuity and camera language.",
+        "negativePrompt": "glitch, text, artifacts",
+        "model": "sora-2",
+        "seconds": 12,
+        "size": "1280x720",
+        "width": 1280,
+        "height": 720,
+        "fps": 24,
+        "referenceImageIds": [],
+        "segmentId": "seg_d28wk3k0"
+      },
+      "startedAt": "2026-02-25T12:02:10.638Z",
+      "completedAt": "2026-02-25T12:04:40.453Z",
+      "renderTimeMs": 149813,
+      "result": {
+        "videoId": "vid_r9xqwxyh",
+        "openaiVideoId": "video_699ee4c3de90819094d1dfdc2719fc2d0c5bb895e101f5c1",
+        "outputUrl": "/generated/vid_r9xqwxyh.mp4",
+        "thumbnailUrl": "/generated/vid_r9xqwxyh-thumb.jpg",
+        "spritesheetUrl": "/generated/vid_r9xqwxyh-spritesheet.jpg",
+        "lastFrameUrl": "/generated/vid_r9xqwxyh-lastframe.jpg"
+      }
+    },
+    {
+      "id": "job_08smv99h",
+      "projectId": "proj_be6e01q0",
+      "type": "stitch",
+      "status": "failed",
+      "createdAt": "2026-02-25T11:58:54.935Z",
+      "updatedAt": "2026-02-25T11:59:15.953Z",
+      "progress": 1,
+      "etaSeconds": 0,
+      "queuePosition": 0,
+      "attempts": 0,
+      "maxAttempts": 3,
+      "request": {
+        "projectId": "proj_be6e01q0",
+        "type": "stitch",
+        "prompt": "Stitch timeline for E2E 2026-02-25T11:37:47.374Z",
+        "model": "sora-2",
+        "seconds": 12,
+        "size": "1280x720",
+        "width": 1280,
+        "height": 720,
+        "fps": 24
+      },
+      "startedAt": "2026-02-25T11:59:15.942Z",
+      "errorMessage": "No timeline clips to stitch",
+      "completedAt": "2026-02-25T11:59:15.953Z"
+    },
+    {
+      "id": "job_yoybdq04",
+      "projectId": "proj_be6e01q0",
+      "type": "segment",
+      "status": "completed",
+      "createdAt": "2026-02-25T11:58:54.932Z",
+      "updatedAt": "2026-02-25T12:01:26.808Z",
+      "progress": 100,
+      "etaSeconds": 0,
+      "queuePosition": 0,
+      "attempts": 0,
+      "maxAttempts": 3,
+      "request": {
+        "projectId": "proj_be6e01q0",
+        "type": "segment",
+        "prompt": "Wide cinematic shot of ocean waves at golden hour, camera slowly pushing forward, peaceful mood\n\nScene continuity note: segment 1 of 1. Preserve visual continuity and camera language.",
+        "negativePrompt": "glitch, blurry, artifacts",
+        "model": "sora-2",
+        "seconds": 12,
+        "size": "1280x720",
+        "width": 1280,
+        "height": 720,
+        "fps": 24,
+        "referenceImageIds": [],
+        "segmentId": "seg_t096h5zq"
+      },
+      "startedAt": "2026-02-25T11:58:54.933Z",
+      "completedAt": "2026-02-25T12:01:26.808Z",
+      "renderTimeMs": 151875,
+      "result": {
+        "videoId": "vid_5bd9h30z",
+        "openaiVideoId": "video_699ee400292481989cadc79c5f0f698c0e0018da24d14785",
+        "outputUrl": "/generated/vid_5bd9h30z.mp4",
+        "thumbnailUrl": "/generated/vid_5bd9h30z-thumb.jpg",
+        "spritesheetUrl": "/generated/vid_5bd9h30z-spritesheet.jpg",
+        "lastFrameUrl": "/generated/vid_5bd9h30z-lastframe.jpg"
+      }
+    },
+    {
+      "id": "job_wapbug8h",
+      "projectId": "proj_be6e01q0",
+      "type": "remix",
+      "status": "completed",
+      "createdAt": "2026-02-25T11:53:26.765Z",
+      "updatedAt": "2026-02-25T12:01:22.607Z",
+      "progress": 100,
+      "etaSeconds": 0,
+      "queuePosition": 0,
+      "attempts": 0,
+      "maxAttempts": 3,
+      "request": {
+        "projectId": "proj_be6e01q0",
+        "type": "remix",
+        "prompt": "Shift to teal and cool moonlight, keep camera movement\n\nMake only this focused change: lighting.",
+        "negativePrompt": "glitch, blurry, artifacts",
+        "model": "sora-2",
+        "seconds": 4,
+        "size": "1280x720",
+        "width": 1280,
+        "height": 720,
+        "fps": 24,
+        "remixVideoId": "video_699ee2071eb08191a88ea3b12d786ffe0ef33f12530b5a5f"
+      },
+      "startedAt": "2026-02-25T11:53:26.766Z",
+      "canceledAt": "2026-02-25T11:58:40.121Z",
+      "completedAt": "2026-02-25T12:01:22.607Z",
+      "renderTimeMs": 475840,
+      "result": {
+        "videoId": "vid_w22um36s",
+        "openaiVideoId": "video_699ee2b8d7cc8191aad4c858bf24a1e005508d74d1d2b13a",
+        "outputUrl": "/generated/vid_w22um36s.mp4",
+        "thumbnailUrl": "/generated/vid_w22um36s-thumb.jpg",
+        "spritesheetUrl": "/generated/vid_w22um36s-spritesheet.jpg",
+        "lastFrameUrl": "/generated/vid_w22um36s-lastframe.jpg"
+      }
+    },
+    {
+      "id": "job_acaj4t8c",
+      "projectId": "proj_be6e01q0",
+      "type": "generate",
+      "status": "completed",
+      "createdAt": "2026-02-25T11:50:28.703Z",
+      "updatedAt": "2026-02-25T11:53:11.106Z",
+      "progress": 100,
+      "etaSeconds": 0,
+      "queuePosition": 0,
+      "attempts": 0,
+      "maxAttempts": 3,
+      "request": {
+        "projectId": "proj_be6e01q0",
+        "type": "generate",
+        "prompt": "Wide cinematic shot of ocean waves at golden hour, camera slowly pushing forward, peaceful mood",
+        "negativePrompt": "glitch, blurry, artifacts",
+        "model": "sora-2",
+        "seconds": 4,
+        "size": "1280x720",
+        "width": 1280,
+        "height": 720,
+        "fps": 24
+      },
+      "startedAt": "2026-02-25T11:50:28.708Z",
+      "completedAt": "2026-02-25T11:53:11.106Z",
+      "renderTimeMs": 68067,
+      "result": {
+        "videoId": "vid_f6msj6ld",
+        "openaiVideoId": "video_699ee2071eb08191a88ea3b12d786ffe0ef33f12530b5a5f",
+        "outputUrl": "/generated/vid_f6msj6ld.mp4",
+        "thumbnailUrl": "/generated/vid_f6msj6ld-thumb.jpg",
+        "spritesheetUrl": "/generated/vid_f6msj6ld-spritesheet.jpg",
+        "lastFrameUrl": "/generated/vid_f6msj6ld-lastframe.jpg"
+      }
+    },
+    {
+      "id": "job_zlqrfkl3",
+      "projectId": "proj_be6e01q0",
+      "type": "generate",
+      "status": "failed",
+      "createdAt": "2026-02-25T11:48:17.527Z",
+      "updatedAt": "2026-02-25T11:49:24.889Z",
+      "progress": 100,
+      "etaSeconds": 0,
+      "queuePosition": 0,
+      "attempts": 1,
+      "maxAttempts": 3,
+      "request": {
+        "projectId": "proj_be6e01q0",
+        "type": "generate",
+        "prompt": "Wide cinematic shot of ocean waves at golden hour, camera slowly pushing forward, peaceful mood",
+        "negativePrompt": "glitch, blurry, artifacts",
+        "model": "sora-2",
+        "seconds": 4,
+        "size": "1280x720",
+        "width": 1280,
+        "height": 720,
+        "fps": 24
+      },
+      "startedAt": "2026-02-25T11:48:17.528Z",
+      "errorMessage": "spawn /ROOT/node_modules/ffmpeg-static/ffmpeg ENOENT",
+      "completedAt": "2026-02-25T11:49:24.889Z"
+    },
+    {
+      "id": "job_6sf39627",
+      "projectId": "proj_be6e01q0",
+      "type": "generate",
+      "status": "failed",
+      "createdAt": "2026-02-25T11:37:47.613Z",
+      "updatedAt": "2026-02-25T11:43:55.600Z",
+      "progress": 100,
+      "etaSeconds": 0,
+      "queuePosition": 0,
+      "attempts": 0,
+      "maxAttempts": 3,
+      "request": {
+        "projectId": "proj_be6e01q0",
+        "type": "generate",
+        "prompt": "Wide cinematic shot of ocean waves at golden hour, camera slowly pushing forward, peaceful mood",
+        "negativePrompt": "glitch, blurry, artifacts",
+        "model": "sora-2",
+        "seconds": 4,
+        "size": "1280x720",
+        "width": 1280,
+        "height": 720,
+        "fps": 24
+      },
+      "startedAt": "2026-02-25T11:37:47.613Z",
+      "errorMessage": "fetch failed",
+      "completedAt": "2026-02-25T11:43:55.600Z"
+    },
+    {
+      "id": "job_5e4pmztb",
+      "projectId": "proj_x4vfojjo",
+      "type": "generate",
+      "status": "failed",
+      "createdAt": "2026-02-25T11:27:37.026Z",
+      "updatedAt": "2026-02-25T11:27:47.045Z",
+      "progress": 1,
+      "etaSeconds": 0,
+      "queuePosition": 0,
+      "attempts": 1,
+      "maxAttempts": 3,
+      "request": {
+        "projectId": "proj_x4vfojjo",
+        "type": "generate",
+        "prompt": "Selfie-style testimonial for [brand], authentic home setting, subtle camera movement, natural speech-like pacing.",
+        "negativePrompt": "blurry, deformed, noisy artifacts",
+        "model": "sora-2",
+        "seconds": 8,
+        "size": "720x1280",
+        "width": 720,
+        "height": 1280,
+        "fps": 24
+      },
+      "startedAt": "2026-02-25T11:27:37.027Z",
+      "errorMessage": "fetch failed",
+      "completedAt": "2026-02-25T11:27:47.045Z"
+    },
+    {
+      "id": "job_1zxd3nco",
+      "projectId": "proj_x4vfojjo",
+      "type": "generate",
+      "status": "failed",
+      "createdAt": "2026-02-25T11:26:38.179Z",
+      "updatedAt": "2026-02-25T11:26:48.195Z",
+      "progress": 1,
+      "etaSeconds": 0,
+      "queuePosition": 0,
+      "attempts": 0,
+      "maxAttempts": 3,
+      "request": {
+        "projectId": "proj_x4vfojjo",
+        "type": "generate",
+        "prompt": "Selfie-style testimonial for [brand], authentic home setting, subtle camera movement, natural speech-like pacing.",
+        "negativePrompt": "blurry, deformed, noisy artifacts",
+        "model": "sora-2",
+        "seconds": 8,
+        "size": "720x1280",
+        "width": 720,
+        "height": 1280,
+        "fps": 24
+      },
+      "startedAt": "2026-02-25T11:26:38.180Z",
+      "errorMessage": "fetch failed",
+      "completedAt": "2026-02-25T11:26:48.195Z"
+    }
+  ],
+  "videos": [
+    {
+      "id": "vid_u3trz073",
+      "projectId": "proj_3qatntaa",
+      "sourceJobId": "job_010ol686",
+      "status": "completed",
+      "prompt": "Stitched timeline export for LongVideo Isolated 2026-02-25T12:02:10.444Z",
+      "model": "sora-2",
+      "seconds": 24,
+      "size": "1280x720",
+      "width": 1280,
+      "height": 720,
+      "fps": 24,
+      "tags": [
+        "stitched",
+        "timeline-export"
+      ],
+      "createdAt": "2026-02-25T12:12:44.468Z",
+      "updatedAt": "2026-02-25T12:12:44.468Z",
+      "completedAt": "2026-02-25T12:12:44.468Z",
+      "localPath": "/Users/mac/Desktop/AI video generator/public/generated/vid_u3trz073.mp4",
+      "downloadUrl": "/generated/vid_u3trz073.mp4",
+      "renderTimeMs": 514,
+      "thumbnailPath": "/Users/mac/Desktop/AI video generator/public/generated/vid_u3trz073-thumb.jpg",
+      "thumbnailUrl": "/generated/vid_u3trz073-thumb.jpg",
+      "spritesheetPath": "/Users/mac/Desktop/AI video generator/public/generated/vid_u3trz073-spritesheet.jpg",
+      "spritesheetUrl": "/generated/vid_u3trz073-spritesheet.jpg",
+      "lastFramePath": "/Users/mac/Desktop/AI video generator/public/generated/vid_u3trz073-lastframe.jpg",
+      "lastFrameUrl": "/generated/vid_u3trz073-lastframe.jpg"
+    },
+    {
+      "id": "vid_5h8n7s3b",
+      "projectId": "proj_n2vx4lq7",
+      "sourceJobId": "job_33t93lww",
+      "status": "completed",
+      "prompt": "Stitched timeline export for LongVideo AutoStitch 2026-02-25T12:09:26.722Z",
+      "model": "sora-2",
+      "seconds": 12,
+      "size": "1280x720",
+      "width": 1280,
+      "height": 720,
+      "fps": 24,
+      "tags": [
+        "stitched",
+        "timeline-export"
+      ],
+      "createdAt": "2026-02-25T12:11:59.588Z",
+      "updatedAt": "2026-02-25T12:11:59.588Z",
+      "completedAt": "2026-02-25T12:11:59.588Z",
+      "localPath": "/Users/mac/Desktop/AI video generator/public/generated/vid_5h8n7s3b.mp4",
+      "downloadUrl": "/generated/vid_5h8n7s3b.mp4",
+      "renderTimeMs": 64,
+      "thumbnailPath": "/Users/mac/Desktop/AI video generator/public/generated/vid_5h8n7s3b-thumb.jpg",
+      "thumbnailUrl": "/generated/vid_5h8n7s3b-thumb.jpg",
+      "spritesheetPath": "/Users/mac/Desktop/AI video generator/public/generated/vid_5h8n7s3b-spritesheet.jpg",
+      "spritesheetUrl": "/generated/vid_5h8n7s3b-spritesheet.jpg",
+      "lastFramePath": "/Users/mac/Desktop/AI video generator/public/generated/vid_5h8n7s3b-lastframe.jpg",
+      "lastFrameUrl": "/generated/vid_5h8n7s3b-lastframe.jpg"
+    },
+    {
+      "id": "vid_24m98bw8",
+      "projectId": "proj_n2vx4lq7",
+      "sourceJobId": "job_7tzoj5p3",
+      "openaiVideoId": "video_699ee678591081908305dde516825e5c0cb974d32186d410",
+      "status": "completed",
+      "prompt": "Drone shot above mountain lake at sunrise, cinematic, smooth motion\n\nScene continuity note: segment 1 of 1. Preserve visual continuity and camera language.",
+      "model": "sora-2",
+      "seconds": 12,
+      "size": "1280x720",
+      "width": 1280,
+      "height": 720,
+      "fps": 24,
+      "tags": [],
+      "createdAt": "2026-02-25T12:11:55.914Z",
+      "updatedAt": "2026-02-25T12:11:55.914Z",
+      "completedAt": "2026-02-25T12:11:55.914Z",
+      "segmentId": "seg_x5sfadwl",
+      "renderTimeMs": 148814,
+      "localPath": "/Users/mac/Desktop/AI video generator/public/generated/vid_24m98bw8.mp4",
+      "downloadUrl": "/generated/vid_24m98bw8.mp4",
+      "thumbnailPath": "/Users/mac/Desktop/AI video generator/public/generated/vid_24m98bw8-thumb.jpg",
+      "thumbnailUrl": "/generated/vid_24m98bw8-thumb.jpg",
+      "spritesheetPath": "/Users/mac/Desktop/AI video generator/public/generated/vid_24m98bw8-spritesheet.jpg",
+      "spritesheetUrl": "/generated/vid_24m98bw8-spritesheet.jpg",
+      "lastFramePath": "/Users/mac/Desktop/AI video generator/public/generated/vid_24m98bw8-lastframe.jpg",
+      "lastFrameUrl": "/generated/vid_24m98bw8-lastframe.jpg"
+    },
+    {
+      "id": "vid_36q4hez0",
+      "projectId": "proj_3qatntaa",
+      "sourceJobId": "job_1wt57j8y",
+      "status": "completed",
+      "prompt": "Stitched timeline export for LongVideo Isolated 2026-02-25T12:02:10.444Z",
+      "model": "sora-2",
+      "seconds": 12,
+      "size": "1280x720",
+      "width": 1280,
+      "height": 720,
+      "fps": 24,
+      "tags": [
+        "stitched",
+        "timeline-export"
+      ],
+      "createdAt": "2026-02-25T12:09:04.653Z",
+      "updatedAt": "2026-02-25T12:09:04.653Z",
+      "completedAt": "2026-02-25T12:09:04.653Z",
+      "localPath": "/Users/mac/Desktop/AI video generator/public/generated/vid_36q4hez0.mp4",
+      "downloadUrl": "/generated/vid_36q4hez0.mp4",
+      "renderTimeMs": 540,
+      "thumbnailPath": "/Users/mac/Desktop/AI video generator/public/generated/vid_36q4hez0-thumb.jpg",
+      "thumbnailUrl": "/generated/vid_36q4hez0-thumb.jpg",
+      "spritesheetPath": "/Users/mac/Desktop/AI video generator/public/generated/vid_36q4hez0-spritesheet.jpg",
+      "spritesheetUrl": "/generated/vid_36q4hez0-spritesheet.jpg",
+      "lastFramePath": "/Users/mac/Desktop/AI video generator/public/generated/vid_36q4hez0-lastframe.jpg",
+      "lastFrameUrl": "/generated/vid_36q4hez0-lastframe.jpg"
+    },
+    {
+      "id": "vid_r9xqwxyh",
+      "projectId": "proj_3qatntaa",
+      "sourceJobId": "job_80ufs6wl",
+      "openaiVideoId": "video_699ee4c3de90819094d1dfdc2719fc2d0c5bb895e101f5c1",
+      "status": "completed",
+      "prompt": "Aerial sunrise shot over coastline with smooth cinematic movement\n\nScene continuity note: segment 1 of 1. Preserve visual continuity and camera language.",
+      "model": "sora-2",
+      "seconds": 12,
+      "size": "1280x720",
+      "width": 1280,
+      "height": 720,
+      "fps": 24,
+      "tags": [],
+      "createdAt": "2026-02-25T12:04:40.453Z",
+      "updatedAt": "2026-02-25T12:04:40.453Z",
+      "completedAt": "2026-02-25T12:04:40.453Z",
+      "segmentId": "seg_d28wk3k0",
+      "renderTimeMs": 149813,
+      "localPath": "/Users/mac/Desktop/AI video generator/public/generated/vid_r9xqwxyh.mp4",
+      "downloadUrl": "/generated/vid_r9xqwxyh.mp4",
+      "thumbnailPath": "/Users/mac/Desktop/AI video generator/public/generated/vid_r9xqwxyh-thumb.jpg",
+      "thumbnailUrl": "/generated/vid_r9xqwxyh-thumb.jpg",
+      "spritesheetPath": "/Users/mac/Desktop/AI video generator/public/generated/vid_r9xqwxyh-spritesheet.jpg",
+      "spritesheetUrl": "/generated/vid_r9xqwxyh-spritesheet.jpg",
+      "lastFramePath": "/Users/mac/Desktop/AI video generator/public/generated/vid_r9xqwxyh-lastframe.jpg",
+      "lastFrameUrl": "/generated/vid_r9xqwxyh-lastframe.jpg"
+    },
+    {
+      "id": "vid_5bd9h30z",
+      "projectId": "proj_be6e01q0",
+      "sourceJobId": "job_yoybdq04",
+      "openaiVideoId": "video_699ee400292481989cadc79c5f0f698c0e0018da24d14785",
+      "status": "completed",
+      "prompt": "Wide cinematic shot of ocean waves at golden hour, camera slowly pushing forward, peaceful mood\n\nScene continuity note: segment 1 of 1. Preserve visual continuity and camera language.",
+      "model": "sora-2",
+      "seconds": 12,
+      "size": "1280x720",
+      "width": 1280,
+      "height": 720,
+      "fps": 24,
+      "tags": [],
+      "createdAt": "2026-02-25T12:01:26.808Z",
+      "updatedAt": "2026-02-25T12:01:26.808Z",
+      "completedAt": "2026-02-25T12:01:26.808Z",
+      "segmentId": "seg_t096h5zq",
+      "renderTimeMs": 151875,
+      "localPath": "/Users/mac/Desktop/AI video generator/public/generated/vid_5bd9h30z.mp4",
+      "downloadUrl": "/generated/vid_5bd9h30z.mp4",
+      "thumbnailPath": "/Users/mac/Desktop/AI video generator/public/generated/vid_5bd9h30z-thumb.jpg",
+      "thumbnailUrl": "/generated/vid_5bd9h30z-thumb.jpg",
+      "spritesheetPath": "/Users/mac/Desktop/AI video generator/public/generated/vid_5bd9h30z-spritesheet.jpg",
+      "spritesheetUrl": "/generated/vid_5bd9h30z-spritesheet.jpg",
+      "lastFramePath": "/Users/mac/Desktop/AI video generator/public/generated/vid_5bd9h30z-lastframe.jpg",
+      "lastFrameUrl": "/generated/vid_5bd9h30z-lastframe.jpg"
+    },
+    {
+      "id": "vid_w22um36s",
+      "projectId": "proj_be6e01q0",
+      "sourceJobId": "job_wapbug8h",
+      "openaiVideoId": "video_699ee2b8d7cc8191aad4c858bf24a1e005508d74d1d2b13a",
+      "status": "completed",
+      "prompt": "Shift to teal and cool moonlight, keep camera movement\n\nMake only this focused change: lighting.",
+      "model": "sora-2",
+      "seconds": 4,
+      "size": "1280x720",
+      "width": 1280,
+      "height": 720,
+      "fps": 24,
+      "tags": [],
+      "createdAt": "2026-02-25T12:01:22.607Z",
+      "updatedAt": "2026-02-25T12:01:22.607Z",
+      "completedAt": "2026-02-25T12:01:22.607Z",
+      "parentVideoId": "video_699ee2071eb08191a88ea3b12d786ffe0ef33f12530b5a5f",
+      "renderTimeMs": 475840,
+      "localPath": "/Users/mac/Desktop/AI video generator/public/generated/vid_w22um36s.mp4",
+      "downloadUrl": "/generated/vid_w22um36s.mp4",
+      "thumbnailPath": "/Users/mac/Desktop/AI video generator/public/generated/vid_w22um36s-thumb.jpg",
+      "thumbnailUrl": "/generated/vid_w22um36s-thumb.jpg",
+      "spritesheetPath": "/Users/mac/Desktop/AI video generator/public/generated/vid_w22um36s-spritesheet.jpg",
+      "spritesheetUrl": "/generated/vid_w22um36s-spritesheet.jpg",
+      "lastFramePath": "/Users/mac/Desktop/AI video generator/public/generated/vid_w22um36s-lastframe.jpg",
+      "lastFrameUrl": "/generated/vid_w22um36s-lastframe.jpg"
+    },
+    {
+      "id": "vid_f6msj6ld",
+      "projectId": "proj_be6e01q0",
+      "sourceJobId": "job_acaj4t8c",
+      "openaiVideoId": "video_699ee2071eb08191a88ea3b12d786ffe0ef33f12530b5a5f",
+      "status": "completed",
+      "prompt": "Wide cinematic shot of ocean waves at golden hour, camera slowly pushing forward, peaceful mood",
+      "model": "sora-2",
+      "seconds": 4,
+      "size": "1280x720",
+      "width": 1280,
+      "height": 720,
+      "fps": 24,
+      "tags": [],
+      "createdAt": "2026-02-25T11:51:36.776Z",
+      "updatedAt": "2026-02-25T11:53:11.106Z",
+      "completedAt": "2026-02-25T11:51:36.776Z",
+      "renderTimeMs": 68067,
+      "localPath": "/Users/mac/Desktop/AI video generator/public/generated/vid_f6msj6ld.mp4",
+      "downloadUrl": "/generated/vid_f6msj6ld.mp4",
+      "thumbnailPath": "/Users/mac/Desktop/AI video generator/public/generated/vid_f6msj6ld-thumb.jpg",
+      "thumbnailUrl": "/generated/vid_f6msj6ld-thumb.jpg",
+      "spritesheetPath": "/Users/mac/Desktop/AI video generator/public/generated/vid_f6msj6ld-spritesheet.jpg",
+      "spritesheetUrl": "/generated/vid_f6msj6ld-spritesheet.jpg",
+      "lastFramePath": "/Users/mac/Desktop/AI video generator/public/generated/vid_f6msj6ld-lastframe.jpg",
+      "lastFrameUrl": "/generated/vid_f6msj6ld-lastframe.jpg"
+    }
+  ],
+  "settings": {
+    "notifications": {
+      "soundAlert": true,
+      "emailNotification": false,
+      "slackWebhookUrl": "",
+      "telegramWebhookUrl": ""
+    },
+    "advanced": {
+      "autoNamingPattern": "{project}-{date}-{index}",
+      "defaultModel": "sora-2",
+      "defaultResolution": "720p",
+      "renderPriority": "normal",
+      "safePromptValidator": true
+    }
+  },
+  "templates": [
+    {
+      "id": "tpl_ecom_clean",
+      "name": "eCommerce Hero",
+      "category": "ecommerce",
+      "body": "Clean product hero shot of [product], seamless backdrop, smooth 3/4 spin, premium reflections, punchy lighting."
+    },
+    {
+      "id": "tpl_ugc_testimonial",
+      "name": "UGC Testimonial",
+      "category": "ugc",
+      "body": "Selfie-style testimonial for [brand], authentic home setting, subtle camera movement, natural speech-like pacing."
+    },
+    {
+      "id": "tpl_saas_demo",
+      "name": "SaaS UI Reveal",
+      "category": "saas",
+      "body": "Dynamic screen-driven product demo for [software], clean motion graphics, crisp transitions, clear callouts."
+    },
+    {
+      "id": "tpl_cinematic_establish",
+      "name": "Cinematic Establishing",
+      "category": "cinematic",
+      "body": "Wide establishing shot of [location], atmospheric depth, dramatic weather, camera crane rise into reveal."
+    }
+  ],
+  "notifications": [
+    {
+      "id": "note_27f6dbj4",
+      "level": "error",
+      "title": "Render failed",
+      "message": "fetch failed",
+      "relatedJobId": "job_dqi26p8t",
+      "createdAt": "2026-02-25T12:29:14.992Z"
+    },
+    {
+      "id": "note_1zr1ulfv",
+      "level": "success",
+      "title": "Timeline stitched",
+      "message": "LongVideo Isolated 2026-02-25T12:02:10.444Z stitched export is ready.",
+      "relatedJobId": "job_010ol686",
+      "createdAt": "2026-02-25T12:12:45.349Z"
+    },
+    {
+      "id": "note_cg92zjpc",
+      "level": "success",
+      "title": "Timeline stitched",
+      "message": "LongVideo AutoStitch 2026-02-25T12:09:26.722Z stitched export is ready.",
+      "relatedJobId": "job_33t93lww",
+      "createdAt": "2026-02-25T12:11:59.934Z"
+    },
+    {
+      "id": "note_o7rq8dmz",
+      "level": "success",
+      "title": "Render completed",
+      "message": "LongVideo AutoStitch 2026-02-25T12:09:26.722Z: Drone shot above mountain lake at sunrise, cinematic, smooth motion\n\nScene continuit",
+      "relatedJobId": "job_7tzoj5p3",
+      "createdAt": "2026-02-25T12:11:56.161Z"
+    },
+    {
+      "id": "note_zbvi749g",
+      "level": "success",
+      "title": "Timeline stitched",
+      "message": "LongVideo Isolated 2026-02-25T12:02:10.444Z stitched export is ready.",
+      "relatedJobId": "job_1wt57j8y",
+      "createdAt": "2026-02-25T12:09:05.140Z"
+    },
+    {
+      "id": "note_88hodgvb",
+      "level": "success",
+      "title": "Render completed",
+      "message": "LongVideo Isolated 2026-02-25T12:02:10.444Z: Aerial sunrise shot over coastline with smooth cinematic movement\n\nScene continuity ",
+      "relatedJobId": "job_80ufs6wl",
+      "createdAt": "2026-02-25T12:04:40.726Z"
+    },
+    {
+      "id": "note_3d0wiidp",
+      "level": "error",
+      "title": "Render failed",
+      "message": "No timeline clips to stitch",
+      "relatedJobId": "job_53v2a6n4",
+      "createdAt": "2026-02-25T12:02:15.960Z"
+    },
+    {
+      "id": "note_zyxpz56c",
+      "level": "success",
+      "title": "Render completed",
+      "message": "E2E 2026-02-25T11:37:47.374Z: Wide cinematic shot of ocean waves at golden hour, camera slowly pushing forward, pe",
+      "relatedJobId": "job_yoybdq04",
+      "createdAt": "2026-02-25T12:01:26.990Z"
+    },
+    {
+      "id": "note_hkpuwbts",
+      "level": "success",
+      "title": "Render completed",
+      "message": "E2E 2026-02-25T11:37:47.374Z: Shift to teal and cool moonlight, keep camera movement\n\nMake only this focused chang",
+      "relatedJobId": "job_wapbug8h",
+      "createdAt": "2026-02-25T12:01:22.884Z"
+    },
+    {
+      "id": "note_p4lsqpo5",
+      "level": "error",
+      "title": "Render failed",
+      "message": "No timeline clips to stitch",
+      "relatedJobId": "job_08smv99h",
+      "createdAt": "2026-02-25T11:59:15.954Z"
+    },
+    {
+      "id": "note_pv1d3jqg",
+      "level": "info",
+      "title": "Job canceled",
+      "message": "Job job_wapbug8h canceled.",
+      "createdAt": "2026-02-25T11:58:40.122Z"
+    },
+    {
+      "id": "note_37eqjteq",
+      "level": "success",
+      "title": "Webhook: video completed",
+      "message": "Provider video video_699ee2071eb08191a88ea3b12d786ffe0ef33f12530b5a5f completed.",
+      "createdAt": "2026-02-25T11:53:11.106Z"
+    },
+    {
+      "id": "note_r5acvr80",
+      "level": "success",
+      "title": "Render completed",
+      "message": "E2E 2026-02-25T11:37:47.374Z: Wide cinematic shot of ocean waves at golden hour, camera slowly pushing forward, pe",
+      "relatedJobId": "job_acaj4t8c",
+      "createdAt": "2026-02-25T11:51:38.894Z"
+    },
+    {
+      "id": "note_em31ywfh",
+      "level": "error",
+      "title": "Render failed",
+      "message": "spawn /ROOT/node_modules/ffmpeg-static/ffmpeg ENOENT",
+      "relatedJobId": "job_zlqrfkl3",
+      "createdAt": "2026-02-25T11:49:24.890Z"
+    },
+    {
+      "id": "note_6g9qzdml",
+      "level": "info",
+      "title": "Job retried",
+      "message": "Created retry job job_zlqrfkl3 from job_6sf39627.",
+      "relatedJobId": "job_zlqrfkl3",
+      "createdAt": "2026-02-25T11:48:17.531Z"
+    },
+    {
+      "id": "note_aylllday",
+      "level": "error",
+      "title": "Render failed",
+      "message": "fetch failed",
+      "relatedJobId": "job_6sf39627",
+      "createdAt": "2026-02-25T11:43:55.601Z"
+    },
+    {
+      "id": "note_ft1guttn",
+      "level": "error",
+      "title": "Render failed",
+      "message": "fetch failed",
+      "relatedJobId": "job_5e4pmztb",
+      "createdAt": "2026-02-25T11:27:47.046Z"
+    },
+    {
+      "id": "note_1ojuh239",
+      "level": "info",
+      "title": "Job retried",
+      "message": "Created retry job job_5e4pmztb from job_1zxd3nco.",
+      "relatedJobId": "job_5e4pmztb",
+      "createdAt": "2026-02-25T11:27:37.029Z"
+    },
+    {
+      "id": "note_iu5zmolh",
+      "level": "error",
+      "title": "Render failed",
+      "message": "fetch failed",
+      "relatedJobId": "job_1zxd3nco",
+      "createdAt": "2026-02-25T11:26:48.196Z"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Sora:wght@400;600;700&display=swap");
+
+:root {
+  --bg-0: #f7f4ed;
+  --bg-1: #fffdf7;
+  --bg-2: #efe8db;
+  --ink: #1f2524;
+  --ink-subtle: #57615d;
+  --panel: rgba(255, 252, 246, 0.88);
+  --line: rgba(31, 37, 36, 0.12);
+  --brand: #0e7f73;
+  --brand-2: #f06f3e;
+  --accent: #f3c345;
+  --success: #2f9f5f;
+  --danger: #b62f3f;
+  --warning: #bb7b15;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: radial-gradient(circle at 12% 8%, rgba(240, 111, 62, 0.16), transparent 42%),
+    radial-gradient(circle at 94% 91%, rgba(14, 127, 115, 0.21), transparent 47%),
+    linear-gradient(170deg, var(--bg-0), var(--bg-1) 55%, var(--bg-2));
+  color: var(--ink);
+  font-family: "Sora", sans-serif;
+}
+
+main {
+  padding: 18px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  letter-spacing: -0.02em;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
