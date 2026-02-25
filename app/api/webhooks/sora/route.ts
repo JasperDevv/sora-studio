@@ -1,3 +1,4 @@
+import { timingSafeEqual } from "node:crypto";
 import { nowIso } from "@/lib/helpers";
 import { addNotification, dispatchExternalNotifications } from "@/lib/notifications";
 import { fail, ok, parseJson } from "@/lib/http";
@@ -13,11 +14,27 @@ interface WebhookEvent {
   };
 }
 
+function secureEquals(left: string, right: string) {
+  const leftBuffer = Buffer.from(left);
+  const rightBuffer = Buffer.from(right);
+  if (leftBuffer.length !== rightBuffer.length) {
+    return false;
+  }
+  return timingSafeEqual(leftBuffer, rightBuffer);
+}
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
 export async function POST(request: Request) {
   const expectedSecret = process.env.SORA_WEBHOOK_SECRET;
   const receivedSecret = request.headers.get("x-sora-webhook-secret");
 
-  if (expectedSecret && receivedSecret !== expectedSecret) {
+  if (expectedSecret && !receivedSecret) {
+    return fail("Unauthorized webhook", 401);
+  }
+
+  if (expectedSecret && receivedSecret && !secureEquals(receivedSecret, expectedSecret)) {
     return fail("Unauthorized webhook", 401);
   }
 

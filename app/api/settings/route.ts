@@ -6,6 +6,9 @@ interface Payload {
   settings: Partial<AppSettings>;
 }
 
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
 export async function GET() {
   let settings: AppSettings | undefined;
 

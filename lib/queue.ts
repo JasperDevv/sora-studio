@@ -6,7 +6,7 @@ import {
   ensureDirectory,
   GENERATED_PUBLIC_DIR,
   nowIso,
-  ROOT_DIR,
+  resolveStoragePath,
   segmentPrompt,
   uid
 } from "@/lib/helpers";
@@ -28,9 +28,11 @@ const averageRenderSeconds = 75;
 const queueState: {
   running: boolean;
   controllers: Map<string, AbortController>;
+  apiKeys: Map<string, string>;
 } = {
   running: false,
-  controllers: new Map()
+  controllers: new Map(),
+  apiKeys: new Map()
 };
 
 function parseSize(size: string) {
@@ -71,10 +73,6 @@ function findNextQueuedJob() {
 
 function withProject(store: ReturnType<typeof readStore>, projectId: string) {
   return store.projects.find((project) => project.id === projectId);
-}
-
-function absolutePathFromRelative(relativePath: string) {
-  return join(ROOT_DIR, relativePath);
 }
 
 function pickSegmentPrompt(project: Project, segment: Segment) {
@@ -177,7 +175,7 @@ function resolveInputReferencePath(project: Project, request: JobRequest) {
   if (explicitId) {
     const reference = project.referenceImages.find((image) => image.id === explicitId);
     if (reference) {
-      return absolutePathFromRelative(reference.relativePath);
+      return resolveStoragePath(reference.relativePath);
     }
   }
 
@@ -200,6 +198,7 @@ async function handleGenerateJob(job: Job) {
   queueState.controllers.set(job.id, controller);
 
   const inputReferencePath = resolveInputReferencePath(project, job.request);
+  const apiKey = queueState.apiKeys.get(job.id) ?? process.env.OPENAI_API_KEY?.trim();
 
   const response = await createAndPollVideo(
     {
@@ -208,7 +207,8 @@ async function handleGenerateJob(job: Job) {
       seconds: job.request.seconds,
       size: job.request.size,
       inputReferencePath,
-      remixVideoId: job.request.remixVideoId
+      remixVideoId: job.request.remixVideoId,
+      apiKey
     },
     {
       signal: controller.signal,
@@ -497,6 +497,7 @@ async function processJob(job: Job) {
     await dispatchExternalNotifications("Video failed", `Job ${job.id} failed: ${message}`);
   } finally {
     queueState.controllers.delete(job.id);
+    queueState.apiKeys.delete(job.id);
     refreshQueuePositions();
   }
 }
@@ -526,7 +527,7 @@ export function startQueue() {
   void processQueueLoop();
 }
 
-export function enqueueJob(request: JobRequest) {
+export function enqueueJob(request: JobRequest, options: { apiKey?: string } = {}) {
   const now = nowIso();
   const store = readStore();
   const queuedCount = store.jobs.filter((job) => job.status === "queued").length;
@@ -559,11 +560,20 @@ export function enqueueJob(request: JobRequest) {
     }
   });
 
+  if (options.apiKey?.trim()) {
+    queueState.apiKeys.set(job.id, options.apiKey.trim());
+  }
+
   startQueue();
   return job;
 }
 
-export function enqueueBatch(projectId: string, variantCount: number, overrides: Partial<JobRequest> = {}) {
+export function enqueueBatch(
+  projectId: string,
+  variantCount: number,
+  overrides: Partial<JobRequest> = {},
+  options: { apiKey?: string } = {}
+) {
   const store = readStore();
   const project = withProject(store, projectId);
 
@@ -596,13 +606,13 @@ export function enqueueBatch(projectId: string, variantCount: number, overrides:
       segmentId: overrides.segmentId
     };
 
-    jobs.push(enqueueJob(request));
+    jobs.push(enqueueJob(request, options));
   }
 
   return jobs;
 }
 
-export function enqueueLongVideoGeneration(projectId: string) {
+export function enqueueLongVideoGeneration(projectId: string, options: { apiKey?: string } = {}) {
   const store = readStore();
   const project = withProject(store, projectId);
 
@@ -668,7 +678,7 @@ export function enqueueLongVideoGeneration(projectId: string) {
       fps: project.videoSettings.fps,
       referenceImageIds: project.referenceImages.filter((ref) => ref.role === "first_frame").map((ref) => ref.id),
       segmentId: segment.id
-    })
+    }, options)
   );
 
   const stitchJob = enqueueJob({
@@ -681,7 +691,7 @@ export function enqueueLongVideoGeneration(projectId: string) {
     width: project.videoSettings.width,
     height: project.videoSettings.height,
     fps: project.videoSettings.fps
-  });
+  }, options);
 
   return {
     segments,
@@ -695,6 +705,7 @@ export function cancelQueuedOrRunningJob(jobId: string) {
   if (controller) {
     controller.abort();
   }
+  queueState.apiKeys.delete(jobId);
 
   let canceled = false;
 
@@ -733,7 +744,7 @@ export function cancelQueuedOrRunningJob(jobId: string) {
   return canceled;
 }
 
-export function retryJob(jobId: string) {
+export function retryJob(jobId: string, options: { apiKey?: string } = {}) {
   const store = readStore();
   const previous = store.jobs.find((job) => job.id === jobId);
 
@@ -748,7 +759,7 @@ export function retryJob(jobId: string) {
   const next = enqueueJob({
     ...previous.request,
     projectId: previous.projectId
-  });
+  }, options);
 
   updateStore((state) => {
     const current = state.jobs.find((job) => job.id === next.id);

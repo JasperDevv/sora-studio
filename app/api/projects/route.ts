@@ -8,6 +8,9 @@ interface CreateProjectPayload {
   tags?: string | string[];
 }
 
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
 export async function GET() {
   const store = readStore();
   return ok({ projects: store.projects });

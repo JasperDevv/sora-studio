@@ -7,8 +7,4 @@ dist
 .DS_Store
 *.tsbuildinfo
 .data/
-public/generated/*.mp4
-public/generated/*.jpg
-public/generated/*.jpeg
-public/generated/*.webp
-public/generated/*.png
+generated/

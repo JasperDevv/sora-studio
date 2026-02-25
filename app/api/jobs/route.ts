@@ -1,4 +1,5 @@
 import { enqueueBatch, enqueueJob, enqueueLongVideoGeneration, startQueue } from "@/lib/queue";
+import { isMockModeEnabled, resolveApiKey } from "@/lib/api-key";
 import { fail, ok, parseJson } from "@/lib/http";
 import { readStore } from "@/lib/store";
 import { JobRequest } from "@/types/studio";
@@ -9,6 +10,9 @@ interface CreateJobPayload {
   variants?: number;
   request?: Partial<JobRequest>;
 }
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {
   startQueue();
@@ -25,9 +29,17 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
   const payload = await parseJson<CreateJobPayload>(request);
+  const action = payload.action ?? "generate";
 
   if (!payload.projectId) {
     return fail("projectId is required");
+  }
+
+  const apiKey = await resolveApiKey();
+  const requiresProvider = action === "generate" || action === "batch" || action === "remix" || action === "long_video";
+
+  if (requiresProvider && !isMockModeEnabled() && !apiKey) {
+    return fail("No API key configured. Add an API key from the UI before rendering.", 401);
   }
 
   const store = readStore();
@@ -37,14 +49,14 @@ export async function POST(request: Request) {
     return fail("Project not found", 404);
   }
 
-  if (payload.action === "batch") {
+  if (action === "batch") {
     const variants = Math.max(1, Math.min(20, payload.variants ?? project.batchSettings.variants));
-    const jobs = enqueueBatch(payload.projectId, variants, payload.request);
+    const jobs = enqueueBatch(payload.projectId, variants, payload.request, { apiKey });
     return ok({ jobs }, { status: 201 });
   }
 
-  if (payload.action === "long_video") {
-    const result = enqueueLongVideoGeneration(payload.projectId);
+  if (action === "long_video") {
+    const result = enqueueLongVideoGeneration(payload.projectId, { apiKey });
     return ok(result, { status: 201 });
   }
 
@@ -65,6 +77,6 @@ export async function POST(request: Request) {
     segmentId: payload.request?.segmentId
   };
 
-  const job = enqueueJob(requestPayload);
+  const job = enqueueJob(requestPayload, { apiKey });
   return ok({ job }, { status: 201 });
 }

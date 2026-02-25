@@ -1,9 +1,15 @@
 import { mkdirSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, isAbsolute, join } from "node:path";
 
 export const ROOT_DIR = process.cwd();
-export const DATA_DIR = join(ROOT_DIR, ".data");
-export const GENERATED_PUBLIC_DIR = join(ROOT_DIR, "public", "generated");
+const DEFAULT_STORAGE_ROOT =
+  process.env.SORA_STORAGE_ROOT ??
+  (process.env.VERCEL ? join("/tmp", "sora-studio") : ROOT_DIR);
+
+export const DATA_DIR =
+  process.env.SORA_DATA_DIR ?? join(DEFAULT_STORAGE_ROOT, ".data");
+export const GENERATED_PUBLIC_DIR =
+  process.env.SORA_GENERATED_DIR ?? join(DEFAULT_STORAGE_ROOT, "generated");
 
 export function nowIso() {
   return new Date().toISOString();
@@ -20,6 +26,18 @@ export function ensureDirectory(path: string) {
 
 export function ensureParentDirectory(path: string) {
   ensureDirectory(dirname(path));
+}
+
+export function resolveStoragePath(inputPath: string) {
+  if (isAbsolute(inputPath)) {
+    return inputPath;
+  }
+
+  if (inputPath.startsWith("public/") || inputPath.startsWith(".data/")) {
+    return join(ROOT_DIR, inputPath);
+  }
+
+  return join(GENERATED_PUBLIC_DIR, inputPath);
 }
 
 export function clampNumber(value: number, min: number, max: number) {

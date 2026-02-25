@@ -1,4 +1,5 @@
 import { enqueueJob } from "@/lib/queue";
+import { isMockModeEnabled, resolveApiKey } from "@/lib/api-key";
 import { fail, ok, parseJson } from "@/lib/http";
 import { readStore } from "@/lib/store";
 
@@ -12,12 +13,20 @@ interface Payload {
   changeType?: "color palette" | "lighting" | "object" | "environment" | "mood";
 }
 
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
 export async function POST(request: Request, context: RouteParams) {
   const { id } = await context.params;
   const payload = await parseJson<Payload>(request);
+  const apiKey = await resolveApiKey();
 
   if (!payload.prompt?.trim()) {
     return fail("prompt is required");
+  }
+
+  if (!isMockModeEnabled() && !apiKey) {
+    return fail("No API key configured. Add an API key from the UI before rendering.", 401);
   }
 
   const store = readStore();
@@ -50,7 +59,7 @@ export async function POST(request: Request, context: RouteParams) {
     height: project.videoSettings.height,
     fps: project.videoSettings.fps,
     remixVideoId: sourceVideo.openaiVideoId ?? sourceVideo.id
-  });
+  }, { apiKey });
 
   return ok({ job }, { status: 201 });
 }

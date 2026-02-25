@@ -7,6 +7,9 @@ interface RouteParams {
   params: Promise<{ id: string }>;
 }
 
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
 export async function GET(request: Request, context: RouteParams) {
   const { id } = await context.params;
   const { searchParams } = new URL(request.url);

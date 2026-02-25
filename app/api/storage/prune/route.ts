@@ -1,6 +1,7 @@
 import { rmSync } from "node:fs";
+import { isMockModeEnabled, resolveApiKey } from "@/lib/api-key";
 import { deleteProviderVideo } from "@/lib/sora-client";
-import { ok, parseJson } from "@/lib/http";
+import { fail, ok, parseJson } from "@/lib/http";
 import { updateStore } from "@/lib/store";
 
 interface Payload {
@@ -8,10 +9,18 @@ interface Payload {
   onlyUnused?: boolean;
 }
 
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
 export async function POST(request: Request) {
   const payload = await parseJson<Payload>(request).catch(
     () => ({} as Payload)
   );
+  const apiKey = await resolveApiKey();
+
+  if (payload.removeFromProvider && !isMockModeEnabled() && !apiKey) {
+    return fail("No API key configured. Add an API key from the UI before provider deletion.", 401);
+  }
 
   const removed: string[] = [];
 
@@ -43,7 +52,7 @@ export async function POST(request: Request) {
 
       if (payload.removeFromProvider && video.openaiVideoId) {
         providerDeletes += 1;
-        void deleteProviderVideo(video.openaiVideoId).catch(() => undefined);
+        void deleteProviderVideo(video.openaiVideoId, apiKey).catch(() => undefined);
       }
     });
 

@@ -12,6 +12,7 @@ interface CreateVideoInput {
   size: string;
   inputReferencePath?: string;
   remixVideoId?: string;
+  apiKey?: string;
 }
 
 interface PollCallbacks {
@@ -34,12 +35,12 @@ interface RetryOptions {
   maxDelayMs: number;
 }
 
-function getApiKey() {
-  return process.env.OPENAI_API_KEY ?? "";
+function normalizeApiKey(value?: string) {
+  return value?.trim() || "";
 }
 
 function isMockMode() {
-  return process.env.SORA_MODE === "mock" || !getApiKey();
+  return process.env.SORA_MODE === "mock";
 }
 
 async function parseError(response: Response) {
@@ -47,8 +48,7 @@ async function parseError(response: Response) {
   return text || `HTTP ${response.status}`;
 }
 
-async function openAiRequest(path: string, init: RequestInit = {}) {
-  const apiKey = getApiKey();
+async function openAiRequest(path: string, apiKey: string, init: RequestInit = {}) {
   if (!apiKey) {
     throw new Error("Missing OPENAI_API_KEY");
   }
@@ -97,7 +97,7 @@ async function withRetries<T>(
 
 async function createVideo(input: CreateVideoInput) {
   if (input.remixVideoId) {
-    const response = await openAiRequest(`/videos/${input.remixVideoId}/remix`, {
+    const response = await openAiRequest(`/videos/${input.remixVideoId}/remix`, normalizeApiKey(input.apiKey), {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -120,7 +120,7 @@ async function createVideo(input: CreateVideoInput) {
     form.append("size", input.size);
     form.append("input_reference", new Blob([fileBuffer], { type: fileType as string }), fileName);
 
-    const response = await openAiRequest("/videos", {
+    const response = await openAiRequest("/videos", normalizeApiKey(input.apiKey), {
       method: "POST",
       body: form
     });
@@ -128,7 +128,7 @@ async function createVideo(input: CreateVideoInput) {
     return response.json();
   }
 
-  const response = await openAiRequest("/videos", {
+  const response = await openAiRequest("/videos", normalizeApiKey(input.apiKey), {
     method: "POST",
     headers: {
       "Content-Type": "application/json"
@@ -144,18 +144,20 @@ async function createVideo(input: CreateVideoInput) {
   return response.json();
 }
 
-async function retrieveVideo(videoId: string) {
-  const response = await openAiRequest(`/videos/${videoId}`);
+async function retrieveVideo(videoId: string, apiKey: string) {
+  const response = await openAiRequest(`/videos/${videoId}`, apiKey);
   return response.json();
 }
 
-async function downloadVariant(videoId: string, variant: "video" | "thumbnail" | "spritesheet") {
-  const response = await openAiRequest(`/videos/${videoId}/content?variant=${variant}`);
+async function downloadVariant(videoId: string, apiKey: string, variant: "video" | "thumbnail" | "spritesheet") {
+  const response = await openAiRequest(`/videos/${videoId}/content?variant=${variant}`, apiKey);
   const arrayBuffer = await response.arrayBuffer();
   return Buffer.from(arrayBuffer);
 }
 
 export async function createAndPollVideo(input: CreateVideoInput, callbacks: PollCallbacks = {}): Promise<SoraRenderResult> {
+  const apiKey = normalizeApiKey(input.apiKey);
+
   if (isMockMode()) {
     const providerVideoId = `mock_${Date.now()}`;
     let progress = 0;
@@ -182,7 +184,7 @@ export async function createAndPollVideo(input: CreateVideoInput, callbacks: Pol
     };
   }
 
-  const created = await createVideo(input);
+  const created = await createVideo({ ...input, apiKey });
   const videoId = created.id as string;
   let status = created.status as VideoStatus;
   let progress = Number(created.progress ?? 0);
@@ -194,7 +196,7 @@ export async function createAndPollVideo(input: CreateVideoInput, callbacks: Pol
       throw new Error("Generation canceled");
     });
 
-    const state = await retrieveVideo(videoId);
+    const state = await retrieveVideo(videoId, apiKey);
     status = state.status as VideoStatus;
     progress = Number(state.progress ?? progress);
     callbacks.onProgress?.(status, progress);
@@ -209,7 +211,7 @@ export async function createAndPollVideo(input: CreateVideoInput, callbacks: Pol
   }
 
   const videoBuffer = await withRetries(
-    () => downloadVariant(videoId, "video"),
+    () => downloadVariant(videoId, apiKey, "video"),
     {
       attempts: 6,
       initialDelayMs: 2500,
@@ -218,7 +220,7 @@ export async function createAndPollVideo(input: CreateVideoInput, callbacks: Pol
   );
 
   const thumbnailBuffer = await withRetries(
-    () => downloadVariant(videoId, "thumbnail"),
+    () => downloadVariant(videoId, apiKey, "thumbnail"),
     {
       attempts: 4,
       initialDelayMs: 1500,
@@ -227,7 +229,7 @@ export async function createAndPollVideo(input: CreateVideoInput, callbacks: Pol
   ).catch(() => undefined);
 
   const spritesheetBuffer = await withRetries(
-    () => downloadVariant(videoId, "spritesheet"),
+    () => downloadVariant(videoId, apiKey, "spritesheet"),
     {
       attempts: 4,
       initialDelayMs: 1500,
@@ -245,7 +247,7 @@ export async function createAndPollVideo(input: CreateVideoInput, callbacks: Pol
   };
 }
 
-export async function listProviderVideos(limit = 20, after?: string) {
+export async function listProviderVideos(limit = 20, after?: string, apiKey?: string) {
   if (isMockMode()) {
     return { data: [] };
   }
@@ -256,16 +258,16 @@ export async function listProviderVideos(limit = 20, after?: string) {
     query.set("after", after);
   }
 
-  const response = await openAiRequest(`/videos?${query.toString()}`);
+  const response = await openAiRequest(`/videos?${query.toString()}`, normalizeApiKey(apiKey));
   return response.json();
 }
 
-export async function deleteProviderVideo(videoId: string) {
+export async function deleteProviderVideo(videoId: string, apiKey?: string) {
   if (isMockMode()) {
     return { id: videoId, deleted: true };
   }
 
-  const response = await openAiRequest(`/videos/${videoId}`, {
+  const response = await openAiRequest(`/videos/${videoId}`, normalizeApiKey(apiKey), {
     method: "DELETE"
   });
 

@@ -1,4 +1,5 @@
 import { rmSync } from "node:fs";
+import { isMockModeEnabled, resolveApiKey } from "@/lib/api-key";
 import { deleteProviderVideo } from "@/lib/sora-client";
 import { fail, ok } from "@/lib/http";
 import { updateStore } from "@/lib/store";
@@ -7,10 +8,18 @@ interface RouteParams {
   params: Promise<{ id: string }>;
 }
 
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
 export async function DELETE(request: Request, context: RouteParams) {
   const { id } = await context.params;
   const { searchParams } = new URL(request.url);
   const deleteProvider = searchParams.get("provider") === "1";
+  const apiKey = await resolveApiKey();
+
+  if (deleteProvider && !isMockModeEnabled() && !apiKey) {
+    return fail("No API key configured. Add an API key from the UI before provider deletion.", 401);
+  }
 
   let found = false;
   let providerId: string | undefined;
@@ -57,7 +66,7 @@ export async function DELETE(request: Request, context: RouteParams) {
   }
 
   if (deleteProvider && providerId) {
-    await deleteProviderVideo(providerId).catch(() => undefined);
+    await deleteProviderVideo(providerId, apiKey).catch(() => undefined);
   }
 
   return ok({ deleted: true, providerDeleted: deleteProvider && Boolean(providerId) });

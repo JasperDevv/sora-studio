@@ -196,5 +196,5 @@ export async function stitchVideos(videoPaths: string[], outputPath: string) {
 }
 
 export function publicUrlForGenerated(filename: string) {
-  return `/generated/${basename(filename)}`;
+  return `/api/files/${encodeURIComponent(basename(filename))}`;
 }

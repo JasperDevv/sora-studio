@@ -1,5 +1,12 @@
 import { AppSettings, Job, Project, StoreData, VideoAsset } from "@/types/studio";
 
+interface ApiKeyStatus {
+  mode: "mock" | "live";
+  hasKey: boolean;
+  source: "session" | "environment" | "none";
+  maskedKey: string | null;
+}
+
 async function request<T>(url: string, init?: RequestInit): Promise<T> {
   const response = await fetch(url, {
     ...init,
@@ -18,6 +25,16 @@ async function request<T>(url: string, init?: RequestInit): Promise<T> {
 }
 
 export const api = {
+  getApiKeyStatus: () => request<ApiKeyStatus>("/api/auth/api-key"),
+  setApiKey: (apiKey: string) =>
+    request<ApiKeyStatus>("/api/auth/api-key", {
+      method: "POST",
+      body: JSON.stringify({ apiKey })
+    }),
+  clearApiKey: () =>
+    request<ApiKeyStatus>("/api/auth/api-key", {
+      method: "DELETE"
+    }),
   loadState: () => request<StoreData>("/api/state"),
   createProject: (payload: { name: string; folder: string; tags: string }) => request<{ project: Project }>("/api/projects", {
     method: "POST",

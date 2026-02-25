@@ -2,6 +2,9 @@ import { ok } from "@/lib/http";
 import { updateStore } from "@/lib/store";
 import { NotificationItem } from "@/types/studio";
 
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
 export async function GET() {
   let notifications: NotificationItem[] = [];
 

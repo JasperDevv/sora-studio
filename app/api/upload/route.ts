@@ -8,6 +8,9 @@ import { ReferenceRole } from "@/types/studio";
 
 const allowedTypes = new Set(["image/jpeg", "image/png", "image/webp"]);
 
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
 export async function POST(request: Request) {
   const form = await request.formData();
   const projectId = String(form.get("projectId") ?? "");
@@ -64,10 +67,17 @@ export async function POST(request: Request) {
 
     ensureDirectory(GENERATED_PUBLIC_DIR);
 
-    const extension = file.name.split(".").pop() || "jpg";
+    const extension =
+      file.name
+        .split(".")
+        .pop()
+        ?.toLowerCase()
+        .replace(/[^a-z0-9]/g, "")
+        .slice(0, 8) || "jpg";
     const id = uid("ref");
-    const relativePath = `public/generated/${id}.${extension}`;
-    const absolutePath = join(process.cwd(), relativePath);
+    const filename = `${id}.${extension}`;
+    const relativePath = filename;
+    const absolutePath = join(GENERATED_PUBLIC_DIR, filename);
 
     writeFileSync(absolutePath, buffer);
 
@@ -79,7 +89,7 @@ export async function POST(request: Request) {
       height: dimensions.height,
       byteSize: buffer.byteLength,
       relativePath,
-      url: `/generated/${id}.${extension}`,
+      url: `/api/files/${encodeURIComponent(filename)}`,
       role,
       createdAt: nowIso()
     };

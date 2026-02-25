@@ -12,6 +12,13 @@ import { humanDuration, uid } from "@/lib/shared-utils";
 import { Project, StoreData, VideoAsset } from "@/types/studio";
 import "./studio-dashboard.css";
 
+interface ApiKeyStatus {
+  mode: "mock" | "live";
+  hasKey: boolean;
+  source: "session" | "environment" | "none";
+  maskedKey: string | null;
+}
+
 function deepClone<T>(value: T): T {
   return JSON.parse(JSON.stringify(value)) as T;
 }
@@ -98,6 +105,10 @@ export function StudioDashboard() {
     queueInsights: true,
     notifications: false
   });
+  const [apiKeyStatus, setApiKeyStatus] = useState<ApiKeyStatus | null>(null);
+  const [apiKeyInput, setApiKeyInput] = useState("");
+  const [showApiKeyModal, setShowApiKeyModal] = useState(false);
+  const [savingApiKey, setSavingApiKey] = useState(false);
 
   const pollingRef = useRef<number | null>(null);
   const lastNotificationId = useRef<string>("");
@@ -120,8 +131,26 @@ export function StudioDashboard() {
     }
   }, [selectedProjectId]);
 
+  const loadApiKeyStatus = useCallback(async () => {
+    try {
+      const status = await api.getApiKeyStatus();
+      setApiKeyStatus(status);
+      if (status.mode === "live" && !status.hasKey) {
+        setShowApiKeyModal(true);
+      }
+    } catch {
+      setApiKeyStatus({
+        mode: "live",
+        hasKey: false,
+        source: "none",
+        maskedKey: null
+      });
+    }
+  }, []);
+
   useEffect(() => {
     void fetchState();
+    void loadApiKeyStatus();
 
     pollingRef.current = window.setInterval(() => {
       void fetchState();
@@ -132,7 +161,7 @@ export function StudioDashboard() {
         window.clearInterval(pollingRef.current);
       }
     };
-  }, [fetchState]);
+  }, [fetchState, loadApiKeyStatus]);
 
   const selectedProject = useMemo(
     () => state?.projects.find((project) => project.id === selectedProjectId),
@@ -244,6 +273,31 @@ export function StudioDashboard() {
     await fetchState();
   }
 
+  function canRunProviderActions() {
+    if (!apiKeyStatus) {
+      return false;
+    }
+
+    if (apiKeyStatus.mode === "mock") {
+      return true;
+    }
+
+    return apiKeyStatus.hasKey;
+  }
+
+  function ensureProviderReady() {
+    if (canRunProviderActions()) {
+      return true;
+    }
+
+    setShowApiKeyModal(true);
+    setMessage({
+      type: "error",
+      text: "Add your OpenAI API key to start rendering."
+    });
+    return false;
+  }
+
   async function withAction(action: () => Promise<void>, successText: string) {
     try {
       await action();
@@ -272,6 +326,9 @@ export function StudioDashboard() {
     if (!draft) {
       return;
     }
+    if (!ensureProviderReady()) {
+      return;
+    }
 
     await withAction(async () => {
       await persistNow();
@@ -283,6 +340,9 @@ export function StudioDashboard() {
     if (!draft) {
       return;
     }
+    if (!ensureProviderReady()) {
+      return;
+    }
 
     await withAction(async () => {
       await persistNow();
@@ -292,6 +352,9 @@ export function StudioDashboard() {
 
   async function generateLongVideo() {
     if (!draft) {
+      return;
+    }
+    if (!ensureProviderReady()) {
       return;
     }
 
@@ -376,7 +439,10 @@ export function StudioDashboard() {
     }, "Job canceled");
   }
 
-  async function retryJob(jobId: string) {
+  async function retryJob(jobId: string, jobType?: string) {
+    if (jobType !== "stitch" && !ensureProviderReady()) {
+      return;
+    }
     await withAction(async () => {
       await api.retryJob(jobId);
     }, "Retry queued");
@@ -385,6 +451,9 @@ export function StudioDashboard() {
   async function startRemix(video: VideoAsset) {
     if (!draft || !remixPrompt.trim()) {
       setMessage({ type: "error", text: "Select a video and write a remix prompt" });
+      return;
+    }
+    if (!ensureProviderReady()) {
       return;
     }
 
@@ -457,10 +526,52 @@ export function StudioDashboard() {
   }
 
   async function pruneStorage() {
+    if (pruneOptions.removeFromProvider && !ensureProviderReady()) {
+      return;
+    }
+
     await withAction(async () => {
       await api.pruneStorage(pruneOptions);
       setSelectedLibraryItems([]);
     }, "Storage pruning complete");
+  }
+
+  async function saveApiKey() {
+    if (!apiKeyInput.trim()) {
+      setMessage({ type: "error", text: "Enter a valid API key." });
+      return;
+    }
+
+    try {
+      setSavingApiKey(true);
+      const status = await api.setApiKey(apiKeyInput.trim());
+      setApiKeyStatus(status);
+      setApiKeyInput("");
+      setShowApiKeyModal(false);
+      setMessage({ type: "success", text: "API key connected." });
+    } catch (error) {
+      const text = error instanceof Error ? error.message : "Unable to save API key";
+      setMessage({ type: "error", text });
+    } finally {
+      setSavingApiKey(false);
+    }
+  }
+
+  async function clearApiKey() {
+    try {
+      setSavingApiKey(true);
+      const status = await api.clearApiKey();
+      setApiKeyStatus(status);
+      if (status.mode === "live" && !status.hasKey) {
+        setShowApiKeyModal(true);
+      }
+      setMessage({ type: "info", text: "Session API key removed." });
+    } catch (error) {
+      const text = error instanceof Error ? error.message : "Unable to remove API key";
+      setMessage({ type: "error", text });
+    } finally {
+      setSavingApiKey(false);
+    }
   }
 
   async function saveSettings() {
@@ -752,10 +863,10 @@ export function StudioDashboard() {
                 </option>
               ))}
             </select>
-            <button className="btn accent" onClick={() => void generateSingle()}>
+            <button className="btn accent" onClick={() => void generateSingle()} disabled={!canRunProviderActions()}>
               Generate
             </button>
-            <button className="btn accent" onClick={() => void generateBatch()}>
+            <button className="btn accent" onClick={() => void generateBatch()} disabled={!canRunProviderActions()}>
               Batch
             </button>
             <button
@@ -766,6 +877,7 @@ export function StudioDashboard() {
                 });
                 void generateLongVideo();
               }}
+              disabled={!canRunProviderActions()}
             >
               One-click 60s
             </button>
@@ -774,9 +886,28 @@ export function StudioDashboard() {
           <div className="hero-status-row">
             <span className={`status-pill ${dirty ? "warn" : "ok"}`}>{dirty ? "Unsaved draft" : "Synced"}</span>
             <span className="status-pill info">{isSaving ? "Auto-saving..." : `Autosaved ${formatDateTime(draft.autosavedAt)}`}</span>
+            {apiKeyStatus ? (
+              <span className={`status-pill ${canRunProviderActions() ? "ok" : "warn"}`}>
+                {apiKeyStatus.mode === "mock"
+                  ? "Mock mode"
+                  : apiKeyStatus.hasKey
+                    ? `API ready (${apiKeyStatus.maskedKey ?? "connected"})`
+                    : "API key required"}
+              </span>
+            ) : (
+              <span className="status-pill warn">Checking API key...</span>
+            )}
             <button className="btn" onClick={() => void persistNow()}>
               Save now
             </button>
+            <button className="btn" onClick={() => setShowApiKeyModal(true)}>
+              {apiKeyStatus?.hasKey ? "Update API key" : "Connect API key"}
+            </button>
+            {apiKeyStatus?.source === "session" && (
+              <button className="btn danger" onClick={() => void clearApiKey()} disabled={savingApiKey}>
+                Remove key
+              </button>
+            )}
           </div>
         </div>
       </header>
@@ -1334,7 +1465,7 @@ export function StudioDashboard() {
                         Edit prompt
                         <textarea value={remixPrompt} onChange={(event) => setRemixPrompt(event.target.value)} />
                       </label>
-                      <button className="btn accent" onClick={() => remixSource && void startRemix(remixSource)}>
+                      <button className="btn accent" onClick={() => remixSource && void startRemix(remixSource)} disabled={!canRunProviderActions()}>
                         Start remix
                       </button>
                     </div>
@@ -1429,7 +1560,7 @@ export function StudioDashboard() {
                         <button className="btn" onClick={autoSegmentCurrentDraft}>
                           Auto-segment timeline
                         </button>
-                        <button className="btn accent" onClick={() => void generateLongVideo()}>
+                        <button className="btn accent" onClick={() => void generateLongVideo()} disabled={!canRunProviderActions()}>
                           Generate {draft.longVideo.targetTotalSeconds}s
                         </button>
                       </div>
@@ -1624,7 +1755,7 @@ export function StudioDashboard() {
                             </button>
                           )}
                           {(job.status === "failed" || job.status === "canceled") && (
-                            <button className="btn" onClick={() => void retryJob(job.id)}>
+                            <button className="btn" onClick={() => void retryJob(job.id, job.type)}>
                               Retry
                             </button>
                           )}
@@ -2209,6 +2340,34 @@ export function StudioDashboard() {
           )}
         </section>
       </section>
+
+      {showApiKeyModal && (
+        <div className="modal-backdrop" onClick={() => setShowApiKeyModal(false)}>
+          <section className="modal-card" onClick={(event) => event.stopPropagation()}>
+            <h3>Connect OpenAI API Key</h3>
+            <p>
+              Enter your own API key to run live Sora renders. The key is saved in an HTTP-only cookie for this browser session.
+            </p>
+            <label>
+              API key
+              <input
+                type="password"
+                value={apiKeyInput}
+                onChange={(event) => setApiKeyInput(event.target.value)}
+                placeholder="sk-..."
+              />
+            </label>
+            <div className="row wrap">
+              <button className="btn accent" onClick={() => void saveApiKey()} disabled={savingApiKey}>
+                {savingApiKey ? "Saving..." : "Save key"}
+              </button>
+              <button className="btn" onClick={() => setShowApiKeyModal(false)}>
+                Close
+              </button>
+            </div>
+          </section>
+        </div>
+      )}
 
       {message && <div className={`toast ${message.type}`}>{message.text}</div>}
     </main>

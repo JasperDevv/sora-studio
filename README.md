@@ -41,7 +41,14 @@ Open: `http://localhost:3000`
 
 ## Real Sora mode
 
-Set `OPENAI_API_KEY` in `.env.local`. If missing, the app runs in mock mode automatically.
+Preferred flow: leave `OPENAI_API_KEY` empty and connect your key in the app UI (`Connect API Key`).
+
+- The key is stored as an HTTP-only cookie per browser session.
+- This allows multi-user testing where each person uses their own API key.
+
+Optional fallback: set `OPENAI_API_KEY` in `.env.local` if you want a single server key for all users.
+
+If `SORA_MODE=mock`, generation runs in mock mode.
 
 ### Supported OpenAI video routes used
 
@@ -64,6 +71,8 @@ If `SORA_WEBHOOK_SECRET` is set, pass it in `x-sora-webhook-secret`.
 
 ## Notes
 
-- Exports and generated assets are saved in `public/generated`.
-- Local archive copies go to `.data/archives`.
+- Runtime storage is filesystem-based:
+- local defaults: `./.data` and `./generated`
+- Vercel defaults: `/tmp/sora-studio/.data` and `/tmp/sora-studio/generated`
+- Local archive copies go to `<dataDir>/archives`.
 - This build is app-router fullstack with queue workers in-process. For high scale, move queue/worker to dedicated services.
