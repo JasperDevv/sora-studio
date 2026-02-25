@@ -6,9 +6,7 @@ dist
 .env.local
 .DS_Store
 *.tsbuildinfo
-.data/*.lock
-.data/uploads
-.data/exports
+.data/
 public/generated/*.mp4
 public/generated/*.jpg
 public/generated/*.jpeg
