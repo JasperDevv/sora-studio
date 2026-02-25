@@ -914,21 +914,23 @@ export function StudioDashboard() {
 
       <section className="workspace-layout">
         <aside className="workspace-nav">
+          <p className="workflow-label">Workflow</p>
           <button className={`nav-tab ${activeView === "compose" ? "active" : ""}`} onClick={() => setActiveView("compose")}>
-            Compose
+            1. Prompt + Setup
           </button>
           <button className={`nav-tab ${activeView === "queue" ? "active" : ""}`} onClick={() => setActiveView("queue")}>
-            Queue
+            2. Queue Details
           </button>
           <button className={`nav-tab ${activeView === "timeline" ? "active" : ""}`} onClick={() => setActiveView("timeline")}>
-            Timeline
+            3. Timeline
           </button>
           <button className={`nav-tab ${activeView === "library" ? "active" : ""}`} onClick={() => setActiveView("library")}>
-            Library
+            4. Library
           </button>
           <button className={`nav-tab ${activeView === "settings" ? "active" : ""}`} onClick={() => setActiveView("settings")}>
-            Settings
+            5. Settings
           </button>
+          <p className="subtle-text">Queue and notifications stay visible on the right while you work.</p>
         </aside>
 
         <section className="workspace-body">
@@ -945,23 +947,32 @@ export function StudioDashboard() {
                   {openSections.project && (
                     <div className="panel-body">
                       <div className="project-create-inline">
-                        <input
-                          value={newProject.name}
-                          onChange={(event) => setNewProject((current) => ({ ...current, name: event.target.value }))}
-                          placeholder="New project name"
-                        />
-                        <input
-                          value={newProject.folder}
-                          onChange={(event) => setNewProject((current) => ({ ...current, folder: event.target.value }))}
-                          placeholder="Folder"
-                        />
-                        <input
-                          value={newProject.tags}
-                          onChange={(event) => setNewProject((current) => ({ ...current, tags: event.target.value }))}
-                          placeholder="Tags: client,campaign"
-                        />
+                        <label>
+                          New project name
+                          <input
+                            value={newProject.name}
+                            onChange={(event) => setNewProject((current) => ({ ...current, name: event.target.value }))}
+                            placeholder="Nike Summer Ad"
+                          />
+                        </label>
+                        <label>
+                          Folder / campaign
+                          <input
+                            value={newProject.folder}
+                            onChange={(event) => setNewProject((current) => ({ ...current, folder: event.target.value }))}
+                            placeholder="/client/nike/summer-2026"
+                          />
+                        </label>
+                        <label className="span-2">
+                          Tags
+                          <input
+                            value={newProject.tags}
+                            onChange={(event) => setNewProject((current) => ({ ...current, tags: event.target.value }))}
+                            placeholder="client:nike,campaign:summer,ugc"
+                          />
+                        </label>
                         <button className="btn accent" onClick={() => void createProject()}>
-                          Create
+                          Create project
                         </button>
                       </div>
 
@@ -1387,6 +1398,26 @@ export function StudioDashboard() {
                             ${costEstimate.estimatedTotalUsd.toFixed(2)} (${costEstimate.perSecondUsd.toFixed(2)}/sec)
                           </span>
                         )}
+                      </div>
+
+                      <div className="quick-generate-card">
+                        <div>
+                          <strong>Generate from these settings</strong>
+                          <p className="subtle-text">
+                            Main render actions live here so you can run immediately after editing prompt and output settings.
+                          </p>
+                        </div>
+                        <div className="row wrap">
+                          <button className="btn accent" onClick={() => void generateSingle()} disabled={!canRunProviderActions()}>
+                            Generate now
+                          </button>
+                          <button className="btn accent" onClick={() => void generateBatch()} disabled={!canRunProviderActions()}>
+                            Batch ({draft.batchSettings.variants})
+                          </button>
+                          <button className="btn" onClick={() => void generateLongVideo()} disabled={!canRunProviderActions()}>
+                            Generate {draft.longVideo.targetTotalSeconds}s
+                          </button>
+                        </div>
                       </div>
                     </div>
                   )}
@@ -2339,6 +2370,102 @@ export function StudioDashboard() {
             </div>
           )}
         </section>
+
+        <aside className="activity-rail">
+          <section className="panel-card">
+            <div className="panel-head">
+              <h2>Live Queue</h2>
+            </div>
+            <div className="panel-body">
+              <div className="metrics">
+                <div>
+                  <strong>{progressStats.active}</strong>
+                  <span>Processing</span>
+                </div>
+                <div>
+                  <strong>{progressStats.queued}</strong>
+                  <span>Queued</span>
+                </div>
+                <div>
+                  <strong>{progressStats.completed}</strong>
+                  <span>Completed</span>
+                </div>
+              </div>
+              <div className="chip-row">
+                <button className={`chip ${queueFilter === "all" ? "active" : ""}`} onClick={() => setQueueFilter("all")}>
+                  All
+                </button>
+                <button className={`chip ${queueFilter === "active" ? "active" : ""}`} onClick={() => setQueueFilter("active")}>
+                  Active
+                </button>
+                <button className={`chip ${queueFilter === "failed" ? "active" : ""}`} onClick={() => setQueueFilter("failed")}>
+                  Failed
+                </button>
+                <button className={`chip ${queueFilter === "completed" ? "active" : ""}`} onClick={() => setQueueFilter("completed")}>
+                  Completed
+                </button>
+              </div>
+              <div className="queue-list activity-list">
+                {queueItems.slice(0, 12).map((job) => (
+                  <article key={job.id} className="queue-item">
+                    <div className="queue-head">
+                      <span>{job.id.slice(-8)}</span>
+                      <span className={`badge ${jobTone(job.status)}`}>{job.status}</span>
+                    </div>
+                    <div className="subtle-text">
+                      {job.type} · {job.request.model} · {job.request.seconds}s
+                    </div>
+                    <div className="progress-track">
+                      <div className="progress-fill" style={{ width: `${job.progress}%` }} />
+                    </div>
+                    <div className="queue-sub">
+                      <span>{job.progress}%</span>
+                      <span>ETA {humanDuration(Math.max(0, job.etaSeconds))}</span>
+                      <span>{job.queuePosition > 0 ? `Q#${job.queuePosition}` : "running"}</span>
+                    </div>
+                    {job.errorMessage && <div className="error-text">{job.errorMessage}</div>}
+                    <div className="row wrap">
+                      {(job.status === "queued" || job.status === "processing") && (
+                        <button className="btn danger" onClick={() => void cancelJob(job.id)}>
+                          Cancel
+                        </button>
+                      )}
+                      {(job.status === "failed" || job.status === "canceled") && (
+                        <button className="btn" onClick={() => void retryJob(job.id, job.type)}>
+                          Retry
+                        </button>
+                      )}
+                    </div>
+                  </article>
+                ))}
+                {queueItems.length === 0 && <div className="empty-box">No jobs yet. Generate from Render Setup.</div>}
+              </div>
+            </div>
+          </section>
+
+          <section className="panel-card">
+            <div className="panel-head">
+              <h2>Notifications</h2>
+              <button className="btn tiny" onClick={() => toggleSection("notifications")}>
+                {openSections.notifications ? "Hide" : "Show"}
+              </button>
+            </div>
+            {openSections.notifications && (
+              <div className="panel-body">
+                <div className="history-list activity-list">
+                  {state.notifications.slice(0, 15).map((note) => (
+                    <div key={note.id} className={`note ${note.level}`}>
+                      <strong>{note.title}</strong>
+                      <span>{note.message}</span>
+                      <small>{formatDateTime(note.createdAt)}</small>
+                    </div>
+                  ))}
+                  {state.notifications.length === 0 && <div className="empty-box">No notifications yet.</div>}
+                </div>
+              </div>
+            )}
+          </section>
+        </aside>
       </section>
 
       {showApiKeyModal && (
